@@ -1,0 +1,11 @@
+/.venv/
+/agent/
+/AGENTS.md
+/MEMORY.md
+/AGENT_HANDOFF.md
+/results/
+__pycache__/
+*.py[cod]
+.env
+/interval_taylor.bin
+/certificate_output.npz
