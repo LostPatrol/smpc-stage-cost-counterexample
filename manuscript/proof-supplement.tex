@@ -1,0 +1,1980 @@
+% Complete proofs for the Automatica Regular Paper, including both analytical extensions.
+\documentclass[11pt,a4paper]{article}
+\usepackage[hmargin=.9in,vmargin=.9in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{natbib}
+\usepackage{xurl}
+\usepackage{tocloft}
+\setlength{\cftsecnumwidth}{2.5em}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Proof Supplement for Long-run Cost Ordering in Shared-Parameter Stochastic MPC},
+  pdfauthor={LostPatrol},
+  pdfsubject={Analytical proofs and exact rational certificates}
+}
+
+\DeclareMathOperator{\Lip}{Lip}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\dist}{dist}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Vset}{\mathcal V}
+\newcommand{\base}{\mathsf B}
+\newcommand{\sh}{\mathsf s}
+\renewcommand{\thesection}{S\arabic{section}}
+\numberwithin{equation}{section}
+\raggedbottom
+
+\title{Proof Supplement\\[.3em]\large Long-run cost ordering in shared-parameter stochastic MPC}
+\author{LostPatrol}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+This supplement derives the performance identities, verifies the
+original MPC assumptions in the counterexamples, and proves the
+finite-evaluation guarantees and the uniform strict bounds in the
+scalar and coupled examples. Sections S9 and S10 provide the
+sharp shared-tail certificates and the mixing-free residual proof.
+Sections S12--S13 give larger exact-bias reversals and their parameter
+margins, including a binding hard sector with positive actuator modes.
+Section S14 compares attainable improvement with Bellman lower bounds
+and verifies the stronger coupled repair example.
+Symbols follow the companion manuscript.
+\end{abstract}
+\tableofcontents
+
+\section{Scalar reversal under the original assumptions}
+\label{app:scalar}
+
+Use the model and law in the scalar-reversal theorem of the manuscript. Throughout this
+section \(t=\E[\eta^2]=\E[d^2]=1/32\) denotes a variance. The source
+definitions are \citep[eqs.~(12), (15), pp.~5814--5816]{mcallister2023robustness}.
+Its conjecture on p.~5818 uses \(\lim_{j\to\infty}\E[\ell(X_j,U_j)]\)
+from a common stochastic-feasible state, with both limits assumed
+to exist. Nominal feasibility in eq.~(12) means input feasibility
+and the terminal constraint along the model with \(w=0\).
+Stochastic feasibility in eq.~(15) uses every support path, and
+the parameter sequence has one entry per prediction index.
+
+\begin{description}
+\item[Assumptions 1--3.]
+The products of the centered three-point laws give an i.i.d.\
+disturbance with compact support containing \((0,0)\). Both dynamics
+and stage cost are continuous with the required values at the
+origin. The bound \(\ell(x,u)\ge(4/5)|x|^2\) holds for all \(x,u\).
+\item[Assumptions 4--5.]
+\(U\) is compact and contains zero. The terminal set is
+\(\{V_0\le16\}\). The backup \(\kappa_f(x)=-8x/5\) is input-feasible
+on \(X_f\). Under \(w=0\) the next state is \(2x/5\), and
+\[
+ \ell(x,u)+V_0(2x+u)-V_0(x)=5(u+8x/5)^2 .
+\]
+The nominal terminal decrease therefore holds with equality at
+\(\kappa_f\).
+\item[Assumptions 6--8.]
+\(Z=\R\times U\) is closed and contains the origin, \(X_f\) is
+compact with zero in its interior, and the zero branch implies
+\(|x|\le3\) at every one-step stochastic-feasible root. The
+continuous backup is the zero-parameter action on \(X_f\) and
+\[
+ \sup_{x\in X_f,\ w\in\mathcal W}|f(x,\kappa_f(x),w)|
+   =(4/5)2+1/4=37/20<2 .
+\]
+The parameter interval is compact with zero in its interior, and
+clipping makes the parameterization continuous into \(U\).
+\end{description}
+
+For \(|x|\le3\) every \(u\in U\) is attainable, using \(v=u+8x/5\).
+The admissible physical inputs form a closed interval cut out by
+the linear input and terminal rows. The affine endpoints on its
+nonempty domain can be combined by finite minimum and maximum.
+The strict quadratic objective gives a unique physical action,
+equal to the unconstrained minimizer projected onto the interval.
+This defines a Borel feedback even if the representing parameter
+is nonunique.
+
+On \(X_f\) the unconstrained nominal minimizer of
+\((4/5)x^2+u^2+4(2x+u)^2\) is \(-8x/5\). The stochastic objective
+adds \(4(tu^2+t)\) and has minimizer \(-64x/41\). The nominal action
+satisfies the nominal constraints and is also robustly feasible.
+The stochastic action is input-feasible and the maximal absolute
+successor coefficient over \(\eta\) is \(34/41\). Hence
+\(\sup |x^+|=313/164<2\) at the stochastic feedback. These feasibility
+checks make the two unconstrained minima global over their
+respective admissible sets and keep both trajectories in \(X_f\)
+under the true law.
+
+For \(u=-kx\), \(X_{j+1}=[2-(1+\eta_j)k]X_j+d_j\).
+Independence and centering of \(d_j\) cancel the mixed moment, giving
+\begin{align*}
+ M_{j+1}&=a_k M_j+t,&
+ a_k&=(2-k)^2+t k^2,&
+ \E[\ell(X_j,-kX_j)]&=(4/5+k^2)M_j .
+\end{align*}
+The two \(a_k\) are \(6/25\) and \(452/1681\), both below one.
+Thus \(M_j\to t/(1-a_k)\) at every common initial state in \(X_f\).
+The stage limits are \(21/152\) and \(6801/49160\), with difference
+\(87/467020\). One may use \(x=0\) for the conjecture.
+
+For the small-noise extension, let both three-point radii equal
+\(e\in(0,1/4]\), with the same masses, and write \(t=e^2/2\).
+The nominal and stochastic gains are \(8/5\) and \(8/(5+4t)\).
+Both worst successor coefficients are nonnegative in each mode
+and are at most \(4/5\) and \(34/41\), respectively, by the lower
+bounds on both \(1+\eta\) and the gains. The input and state checks
+therefore persist. Subtracting the two moment limits gives
+\[
+ J_\pi^{\mathrm e}-J_\beta^{\mathrm e}
+ =\frac{1024\,t^3(11-4t)}
+ {5(21-64t)(21-56t-48t^2)}>0 \qquad (0<t\le1/32).
+\]
+
+\section{Relative advantage and finite policy evaluation}
+\label{app:eval}
+
+Let \(\nu_\beta\) be an invariant law for \(P_\beta\) when one is
+available, and let \(J_\beta+h_\beta=\ell_\beta+P_\beta h_\beta\).
+By subtracting this equality from the definition of advantage,
+\[
+ A_\beta(x,u)=\ell(x,u)-\ell_\beta(x)+(P_u-P_\beta)h_\beta(x).
+\]
+Adding and subtracting the corresponding one-step prediction
+difference with \(V\) gives \(A_\beta(x,\pi(x))=M_V(x)-D_V(x)\)
+with the manuscript definitions. Exact one-step stochastic
+optimization guarantees \(D_V\ge0\) if \(\beta(x)\) is among its
+feasible physical actions. Every adapted candidate trajectory
+starting at \(x\) satisfies the finite expectation identity
+\begin{equation}
+ \E_x\sum_{j<T}(\ell(X_j,U_j)-J_\beta)
+ =\E_x\sum_{j<T}A_\beta(X_j,U_j)+h_\beta(x)-\E_x h_\beta(X_T).
+ \label{eq:finite-telescope}
+\end{equation}
+For \(\beta\) the advantage is identically zero so the expected
+time average converges to \(J_\beta\) when \(h_\beta\) is bounded.
+For any invariant candidate law, the boundary term vanishes in
+expectation and \(J_\pi^{\rm stat}-J_\beta=\nu_\pi A_\beta(\cdot,\pi(\cdot))\).
+
+In the scalar example, evaluating the quadratic baseline gives
+\(h_\beta(x)=(84/19)x^2\) and \(J_\beta=21/152\).
+The candidate invariant second moment is \(1681/39328\).
+The saving and mismatch functions at \(V=V_0\) are
+\[
+ D_{V_0}(x)=\tfrac{41}{8}(8/5-64/41)^2x^2,\qquad
+ M_{V_0}(x)=\tfrac8{19}(452/1681-6/25)x^2 .
+\]
+Multiplying each coefficient by \(1681/39328\) gives \(41/122900\)
+and \(607/1167550\), respectively. A single true baseline evaluation
+gives \(V_1(x)=(108/25)x^2\) modulo constants. The one-step
+stochastic minimizer then uses \(k=1728/1091\); its gain lies between
+the original stochastic and nominal gains, so the earlier hard
+feasibility and moment convergence checks apply. Substitution in
+the moment formula gives \(J_\pi^{\mathrm e}-J_\beta^{\mathrm e}
+=-187/17817060\) for this modified objective.
+
+\paragraph{Poisson series.}
+Assume the setting of the manuscript's finite-evaluation result
+on a compact metric space \(X\). For each Lipschitz \(g\),
+Kantorovich--Rubinstein duality gives
+\(\Lip(P_\beta^j g)\le b_j\Lip(g)\). It also makes \(P_\beta^j\)
+on laws \(W_1\)-Lipschitz with coefficient \(b_j\), by integrating
+the dual test function against two laws. Some \(b_j<1\) by
+summability, so completeness gives a unique invariant law for
+that power. Applying \(P_\beta\) to this law gives another
+invariant law of the same power, hence it is also invariant for
+\(P_\beta\). With \(r=\ell_\beta+P_\beta V_0-V_0\) and
+\(J_\beta=\nu_\beta\ell_\beta=\nu_\beta r\),
+\[
+ \|P_\beta^j r-J_\beta\|_\infty
+ \le b_j\Lip(r)\operatorname{diam}(X).
+\]
+Consequently \(h_\beta=V_0+\sum_{j\ge0}P_\beta^j(r-J_\beta)\)
+converges uniformly. Applying \(I-P_\beta\) to the series telescopes
+to \((I-P_\beta)V_0+r-J_\beta=\ell_\beta-J_\beta\).
+This defines the Lipschitz bias used for the finite-evaluation
+comparison. Any two Lipschitz solutions with the same average
+cost differ by a constant, since their difference is fixed by
+\(P_\beta^j\) and its Lipschitz seminorm contracts to zero.
+The uncentered \(m\)-step backup starting at \(V_0\) is
+\(V_0+\sum_{j<m}P_\beta^j r\), by induction. Centering constants
+affect neither differences of action kernels nor Lipschitz
+seminorms. Thus
+\begin{equation}
+ \Lip(V_m-h_\beta)\le e_m,\qquad
+ \Lip(V_{m+1}-V_m)\le e_m-e_{m+1},
+ \quad e_m=\Lip(r)\sum_{j\ge m} b_j .
+ \label{eq:tail-seminorms}
+\end{equation}
+
+\paragraph{Action-scaled bounds.}
+Put \(\widehat A_m=\ell-\ell_\beta+(P_u-P_\beta)V_m\) and
+let \(w\) be a bounded majorant of \(W_1(P_u,P_\beta)\) that is
+zero on the baseline. Duality and \eqref{eq:tail-seminorms} give
+\begin{align*}
+ |\widehat A_m-A_\beta|&\le e_m w,\\
+ |\widehat A_{m+1}-\widehat A_m|&\le(e_m-e_{m+1})w .
+\end{align*}
+The intervals \([\widehat A_m-e_m w,\widehat A_m+e_m w]\) are
+nested for a fixed state and action. Their upper endpoints
+\(\bar A_m\) majorize \(A_\beta\), decrease with \(m\), and
+vanish on the baseline at every depth. The two-sided bound also
+integrates under the invariant law of any fixed candidate.
+In examples with a known quadratic recursion one may directly
+verify the two seminorm bounds in \eqref{eq:tail-seminorms} with a
+different sequence \(e_m\). This gives the same envelope conclusions.
+
+The coefficient one in the first action bound is attained.
+Use \(x^+=a x+u\), \(0<a<1\), zero disturbance, \(X=X_f=[-R,R]\),
+and \(|u|\le(1-a)R\). Set \(\ell=L|x|+\lambda|u|\),
+\(V_0=c|x|\), and choose \(\lambda>c>L/(1-a)\).
+The terminal backup is \(u=0\), which supplies both invariance
+and the original nominal decrease. With \(\psi(x,v)=v\), the
+one-step nominal feedback is zero by the triangle inequality.
+The source's continuity, compactness, bounded-feasible-set, and
+stage lower-bound requirements follow directly from these data;
+in particular \(|x_N|\ge a^N|x|-(1-a^N)R\) on nominal paths.
+Here \(h_\beta=L|x|/(1-a)\) and \(b_j=a^j\) on \(X\). The
+error \(V_m-h_\beta=(c-L/(1-a))a^m|x|\) has seminorm \(e_m\).
+For \(x\ge0\) and any allowed positive \(u\), both successors
+are nonnegative, \(W_1(P_u,P_\beta)=u\), and the action error
+has magnitude \(e_m u\).
+
+\section{Conditional append identity and variance}
+\label{app:append}
+
+Fix the selected feasible original plan \(\mathbf v\) at \(x\)
+with first action \(\pi(x)\) and cost \(L_V(x)+\zeta_V(x)\).
+Conditional on its realized successor \(y\), the predicted
+trajectory under \(v_1,\ldots,v_{N-1}\) has the original conditional
+tail law, since the plant disturbances after the first advance
+are independent. Its terminal distribution is \(\Gamma_{x,y}\).
+The append set \(\mathcal E_{x,y}\) checks feasibility over the
+support of all continuations, including support paths of
+probability zero. Every old terminal state is in \(X_f\), so the
+original backup parameter belongs to \(\mathcal E_{x,y}\).
+For a feasible appended parameter \(v\), let \(b_V(x,y;v)\) be
+the conditional append cost
+\[
+ b_V(x,y;v)=\Gamma_{x,y}[
+  \ell(z,\psi(z,v))+P_{\psi(z,v)}V(z)-V(z)-J_\beta].
+\]
+This subtracts the old terminal value, adds the appended stage
+and next terminal value, and centers by \(J_\beta\).
+
+With compact parameter and support sets, continuous data and
+closed hard constraints, these optimization values and choices can
+be taken Borel. To see this for the append choice, first keep
+\((x,\mathbf v,y)\) as a joint argument. Its domain, the set of
+feasible triples with a support-reachable \(y\), is compact when
+restricted to compact \(X\). Each appended feasibility test is
+closed for fixed support continuation and the intersection is
+closed. The criterion is continuous in the triple and append
+parameter by integration of continuous bounded data. On this
+compact graph the value is lower semicontinuous, by taking a
+convergent subsequence of minimizers. The same applies with the
+append parameter restricted to any fixed closed subset, allowing
+value \(+\infty\). The event that an optimizer lies in such a
+closed subset is the Borel event that the restricted value equals
+the finite unrestricted value. Repeatedly choosing the first
+closed cell in a finite nested cover whose optimizer event holds,
+with cell diameters tending to zero, yields a Borel minimizer by
+compactness. The original plan selection is obtained by the same
+argument on its compact feasible graph. Composing the append
+selection with a Borel selected current plan gives the claim.
+The identity below only needs a measurable feasible append
+choice and bounded integrable costs.
+
+Writing \(\mathbf v^{\rm sh}(y)=(v_1,\ldots,v_{N-1},v(y))\),
+the tower property and the cancellation of unchanged stages give
+\begin{align*}
+ \E[C_V(Y,\mathbf v^{\rm sh}(Y))\mid x]
+   &=L_V(x)+\zeta_V(x)-\ell_\pi(x)
+     +J_\beta+\E[b_V(x,Y;v(Y))\mid x],\\
+ S_V(x)&=\E[C_V(Y,\mathbf v^{\rm sh}(Y))-L_V(Y)\mid x]\ge0 .
+\end{align*}
+Subtracting the second equality from the first gives the
+manuscript's append drift, with \(B_V=\min_v b_V\) for the optimal
+appended parameter. Integrating this drift against a candidate
+invariant law removes \(P_\pi L_V-L_V\). For a specified initial
+state, summing finite expectations leaves the corresponding
+bounded terminal value boundary. For example, if \(V=h_\beta\),
+the optimization is exact, and one feasible common append
+achieves a nonpositive conditional mean advantage after every
+reachable \(y\), the expected time average is non-inferior.
+Any invariant strict comparison uses the sign of the full
+expected difference \(\E[B_{h_\beta}]-S_{h_\beta}+\zeta_{h_\beta}\).
+
+For quadratic remainder \(H(z)\) and fixed-plus-offset feedback,
+write \(\Gamma=\Gamma_{x,y}\) for one conditional law. The
+advantage of \(\kappa(z)+v\) is
+\(-d_\beta(z)+(v-\alpha(z))^\top H(z)(v-\alpha(z))\).
+Since \(\Gamma[H(\alpha-\bar\alpha)]=0\), expanding this square
+gives
+\[
+ \Gamma[(v-\alpha)^\top H(v-\alpha)]
+  =(v-\bar\alpha)^\top\bar H(v-\bar\alpha)
+   +\Gamma[(\alpha-\bar\alpha)^\top H(\alpha-\bar\alpha)] .
+\]
+Minimizing the first term over the admissible append parameters
+gives the squared hard-feasibility distance. With constant \(H\),
+\(\bar\alpha=\E[\alpha\mid x,y]\) and the second term is
+\(\tr(H\Cov(\alpha\mid x,y))\). If the unconditional mean is feasible
+as a common pre-observation offset and the conditional means are
+feasible after observation, the law of total covariance gives
+the exact benefit of observing \(Y\) before choosing the offset:
+\(\tr(H\Cov(\E[\alpha\mid x,Y]\mid x))\). The residual conditional
+variance remains even with the exact bias.
+
+\paragraph{Finite terminal in the original plan class.}
+With the policy-evaluation assumptions of Section~\ref{app:eval},
+the error in the one-step append integrand relative to its exact
+advantage is \((P_u-I)(V_m-h_\beta)(z)\). Its magnitude is bounded
+by
+\begin{align*}
+ d_m(z,u)=\min\{&
+ e_m W_1(P_u(z,\cdot),\delta_z),\\
+ &e_m W_1(P_u(z,\cdot),P_\beta(z,\cdot))
+    +b_m\Lip(r)\operatorname{diam}(X)\}.
+\end{align*}
+The second term separates the action kernel difference and
+\((P_\beta-I)(V_m-h_\beta)=P_\beta^m r-J_\beta\), using the
+Poisson equation and the backup recursion. For the actual plan
+computed at depth \(m\), minimize the conditional averages of
+\(A_\beta-d_m\) and \(A_\beta+d_m\) over its own append set. These
+bound \(B_{V_m}\) from below and above. Inserting their conditional
+expectations in the exact drift retains the actual \(\zeta_{V_m}\)
+and \(S_{V_m}\). This certifies a sign whenever the corresponding
+full bound has a strict sign, without continuity of the selected
+plans in \(m\).
+
+\section{Two-step reversal and the fixed-suffix obstruction}
+\label{app:shared}
+
+\paragraph{Data and nominal solution.}
+Let \(a=1/10,q=27/20,s=1,p_0=85/36\), with
+\(\ell(x,u)=q x^2+u^2-2s x u\) and \(V_0(x)=p_0 x^2\).
+Take \(\eta=\pm3/5\) with mass \(25/72\) each and zero with mass
+\(11/36\), and independently \(d=\pm3/32\) with mass \(1/4\)
+each and zero with mass \(1/2\). Then \(t=\E\eta^2=1/4\) and
+\(\sigma=\E d^2=9/2048\). The same proof uses any independent
+centered laws with these moments, no larger supports, and zero
+in both supports. For \(X=X_f=[-1,1]\), \(U=[-1/2,1/2]\), and
+\(Z=X\times U\), every physical input on \(X\) has
+\[
+ |x^+|\le a+(1+3/5)/2+3/32=159/160 .
+\]
+The parameterization in the manuscript is continuous into \(U\)
+and its zero parameter produces \(bx\) on \(X_f\). Compactness,
+origin conditions, and the stage lower bound
+\(\ell(x,u)=(u-x)^2+(7/20)x^2\) give Assumptions~1--4, 6, and 8
+as in Section~\ref{app:scalar}. In particular \(X_f=\{V_0\le p_0\}\)
+and the robust feasible set lies in \(X\). The remaining terminal
+decrease conditions are verified below.
+
+With zero disturbance the quadratic backup map is
+\[
+ T_{\rm d}(P)=q+a^2P-\frac{(s-aP)^2}{1+P}.
+\]
+Its optimal action is \((s-aP)x/(1+P)\). One backup of \(p_0\)
+gives \(6/5\). The physical first and second nominal gains are
+\(k=2/5\) and \(5/22\). These are feasible on \(X\) for every
+possible first predicted state, so the unconstrained calculation
+is the constrained nominal optimum on \(X\).
+
+The true one-step bias identity follows by expanding
+\(\E[(a x+(1+\eta)u+d)^2]=(a x+u)^2+t u^2+\sigma\)
+and matching coefficients:
+\begin{equation}
+ \ell(x,u)+P_u(x^2)(x)-x^2-\sigma=(9/4)(u-kx)^2 .
+ \label{eq:opt-square}
+\end{equation}
+The right side vanishes at \(\beta(x)=kx\), giving
+\(h_\beta=x^2,\ J_\beta=\sigma\), and is nonnegative over the
+whole admissible input space. Telescoping as in
+\eqref{eq:finite-telescope} proves average optimality on \(X\).
+The evaluation of \(V_0\) around the fixed baseline contracts its
+quadratic coefficient toward one by factor
+\((a+k)^2+t k^2=29/100\). This gives
+\(p_m=1+(p_0-1)(29/100)^m\), with \(p_\infty=1\).
+
+At \(u=bx\), the nominal terminal difference
+\(\ell(x,bx)+p(a+b)^2x^2-px^2\), divided by \(x^2\) for \(x\ne0\),
+equals
+\[
+ (9/4)(b-k)^2-t b^2+(p-1)((a+b)^2-1).
+\]
+The quadratic in \(b\) formed by the first two terms is convex
+with endpoint values \(-23/3200\) and \(-11/800\) on
+\([5/16,13/40]\). The last term is nonpositive for \(p\ge1\).
+Thus all these terminal costs satisfy the nominal backup decrease
+and the shared backup provides true robust invariance. The
+terminal set is a sublevel set with threshold \(p\) if any one
+of these terminal weights is used. This verifies the terminal
+assumptions for the original and evaluated terminal costs while
+keeping the nominal policy fixed at the original \(p_0\).
+
+\paragraph{Stochastic minimization.}
+For fixed first physical input \(u\), the first predicted state has
+mean \(a x+u\) and variance \(t u^2+\sigma\).
+For \(p\in[1,p_0]\) define
+\begin{align*}
+ H(p)&=1+(1+t)p,& k(p)&=(s-ap)/H(p),\\
+ T(p)&=q+a^2p-(s-ap)^2/H(p),&
+ S_b(p)&=q+b^2-2s b+p[(a+b)^2+t b^2].
+\end{align*}
+The one-step objective from state \(z\) equals
+\(T(p)z^2+p\sigma+H(p)(u_1-k(p)z)^2\).
+With \(u_1=bz+v_1\), minimizing its expectation in \(v_1\)
+sets \(v_1=(k(p)-b)(a x+u)\). Since
+\(S_b(p)=T(p)+H(p)(k(p)-b)^2\), the optimized tail objective is
+\[
+ T(p)(a x+u)^2+S_b(p)(t u^2+\sigma)+p\sigma .
+\]
+Adding the first stage then minimizing gives slope
+\begin{equation}
+ g_b(p)=\frac{s-aT(p)}{1+T(p)+tS_b(p)} .
+ \label{eq:gain-p}
+\end{equation}
+The derivative \(T'(p)=(a+k(p))^2+t k(p)^2\) follows by
+differentiating the pointwise minimum, and \(S_b'(p)>0\).
+On this interval \(T(1)=1\), \(T(p_0)<5/4\), and \(S_b(p)<3/2\).
+The latter upper bound follows from monotonicity in \(p\) and
+convexity in \(b\), checking both \(b\)-endpoints at \(p_0\).
+Thus the numerator of \eqref{eq:gain-p} is positive and
+nonincreasing, and the denominator is increasing.
+In particular \(g_b(p)>(1-1/8)/(1+5/4+3/8)=1/3>b\) and
+\[
+ g_b(p)\le g_b(1)=\frac{k}{1+t(k-b)^2}<k .
+\]
+The minimizing first offset \((g_b(p)-b)x\) is within the
+parameter box. Also \(k(p)\in[110/569,2/5]\) by the fractional
+linear formula and \(|a x+g_b(p)x|\le1/2\), so
+\(\left|v_1\right|<7/100<1/2-b\). The states and inputs then
+satisfy every hard row. These unconstrained quadratic solutions
+are therefore the globally optimal first action and tail offset
+in the original shared-parameter problem.
+
+\paragraph{Stage limits and strictness.}
+For any gain \(g=g_b(p_m)\) and for \(k\), the magnitude of each
+closed-loop mode is at most \(a+(1+3/5)k=37/50\). The moment
+recursion now has coefficient \((a+g)^2+t g^2\) and additive term
+\(\sigma\). This yields a stage-cost limit and, by
+\eqref{eq:opt-square},
+\[
+ J_g^{\mathrm e}-J_\beta^{\mathrm e}
+   =\frac{(9/4)(g-k)^2\sigma}{1-(a+g)^2-tg^2}.
+\]
+All baseline evaluation depths have \(g<k\). Uniformly,
+\(k-g\ge 18/32045\), from \(k-b\ge3/40\) in \(g_b(1)\).
+The second moment limit is at least \(\sigma\), so the gap is
+at least \(6561/2103054387200\). At \(b=5/16,p=1\) the gain is
+\(10240/25649\) and the gap is \(7203/886881350144\).
+In the exact-bias optimization the minimum conditional
+representation penalty is \((9/4)(k-b)^2(tu^2+\sigma)\).
+Its additive-noise part is constant in the root action. Its
+multiplicative part shifts that action even though the greedy
+action is individually attainable at every tail state.
+
+The two pieces of the append drift can also be computed at exact
+bias. Let \(g=g_b(1)\), and let
+\(u_1(y)=by+(k-b)(a+g)x\) be the shifted first action.
+The conditional append penalty is
+\((9/4)(k-b)^2(tu_1(y)^2+\sigma)\). The saving from full
+reoptimization at \(y\) is
+\((9/4)[1+t(k-b)^2](u_1(y)-g y)^2\), by subtracting the minimum
+of the strictly convex root profile. At \(b=5/16\), taking the
+candidate invariant second moment and then the first disturbance
+expectation gives the two respective numerators
+\(183007502231322153\) and \(182988619999002153\) over the
+same denominator \(2324906246521487360000\). Their difference
+is the stated positive gap.
+
+\paragraph{Any fixed number of allowed final positions.}
+Fix \(L\ge0\) and \(N=L+2\). Retain \(a=1/10,k=2/5\), unit
+input weight and bias coefficient, and write
+\[
+ H_t=2+t,\qquad s=a+H_t k,\qquad q=1-a^2+H_t k^2 .
+\]
+Use the same hard sets and additive law, with centered \(\eta\)
+on \(\{-3/5,0,3/5\}\), choosing its masses for variance \(t>0\).
+Choose \(b=k(1-t)\). The true advantage from \(h_\beta=x^2\)
+is now \(H_t(u-kx)^2\), and the true average at \(kx\) is
+\(\sigma\). The nominal backup \(T_{\rm d}\) uses these new
+\(q,s\). Choose \(p_0(t)\) by
+\begin{equation}
+ T_{\rm d}^{\,N-1}(p_0(t))=1+\frac{k t}{a+k}.
+ \label{eq:invert}
+\end{equation}
+At \(t=0,p_0=1\) the left-hand side is one and its derivative
+with respect to \(p_0\) is \((a+k)^{2(N-1)}>0\). The implicit
+function theorem yields \(p_0(t)\) locally. For small positive
+\(t\), \(T_{\rm d}(1)<1\), as evaluating the deterministic
+backup at \(kx\) removes the positive variance \(tk^2\) from
+the true backup. The map \(T_{\rm d}\) is increasing while the
+coefficients remain positive, since its derivative is
+\((a+(s-aP)/(1+P))^2>0\) in a neighborhood of the fixed point.
+Thus \(T_{\rm d}^{N-1}(1)<1\) for sufficiently small \(t>0\),
+and \eqref{eq:invert} gives \(p_0(t)>1\). Its right-hand side
+makes the first nominal gain exactly \(k\). At \(t=0\) all
+the nominal gains are \(k<1/2\) and \(q-s^2=1/2>0\).
+Continuity preserves these feasibility margins and positive
+definiteness for small enough \(t\) at the fixed horizon. The
+backup has nominal decrease at \(p=1\), since the coefficient
+\(H_t(b-k)^2-tb^2<0\) for sufficiently small \(t>0\).
+The same backup decreases the terminal cost at \(p_0(t)\)
+because \((a+b)^2<1\).
+
+In the exact-bias stochastic objective, centering via the
+Poisson identity yields a sum of nonnegative advantages.
+Permitting baseline symbols only in the last \(L\) positions
+allows those \(L\) advantages to be zero simultaneously,
+regardless of the first two admissible shared offsets. The
+optimized first two positions are therefore the exact-bias
+shared problem above, now with gain
+\(g=k/[1+t(k-b)^2]\). This gain and the second offset are
+strictly feasible for small \(t>0\) by continuity from the
+zero-offset solution. Their true trajectories have a contracting
+second moment, yielding
+\[
+ J_g^{\mathrm e}-J_\beta^{\mathrm e}
+  =\frac{H_t(g-k)^2\,\sigma}{1-(a+g)^2-tg^2}>0 .
+\]
+For \(L=1\), take \(t=1/16,\ b=9/25\) and
+\((q,s,p_0)=(33/25,37/40,118301/38032)\).
+Two nominal backups give \(937/744,21/20\). The shared
+gain is \(4000/10001\), and the exact difference is
+\(9/459366406144\). The nominal gains are input-feasible,
+the backup has nominal descent coefficient \(-3/625\) at
+\(p=1\), and the shared root and tail offset magnitudes satisfy
+\(|g-b|<1/2-b\) and \(|k-b|(a+g)<1/2-b\).
+If switching at all positions is allowed, the all-baseline
+plan is feasible in these models. It attains zero cost for
+the exact or upper-bounded advantage objective. Any optimizer
+must then have baseline root action, because the root's true
+advantage is strictly positive for every other action.
+
+\section{Shift and average performance at variable depth}
+\label{app:suffix}
+
+Take a robustly feasible suffix plan and \(x^+=y\) after the
+executed first action. If its prescribed switch is \(k>0\),
+then every length-\((k-1)\) prefix continuation from \(y\)
+is a continuation of an original robustly feasible path.
+It reaches \(X_f\) and satisfies the stage graph along the way.
+Any baseline steps thereafter and the appended step are
+feasible by robust invariance of \(X_f\). If the old switch
+was \(k=0\), both \(x\) and \(y\) are in \(X_f\) and all
+shifted steps use the baseline. This proves the recursive
+feasibility claim for every supported disturbance. For the
+word comparison, apply \(N-k\) shifts to an original word
+whose last \(k\) entries are any prescribed prefix. The resulting
+word has this prefix followed by \(N-k\) baseline symbols.
+All such words are thus required, and the collection is
+closed under the stated operation.
+
+In the exact case, under any plan the sum of the expected
+terms \(P_u h_\beta-h_\beta\) telescopes to
+\(\E h_\beta(X_N)-h_\beta(x)\), giving the exact-terminal
+equivalence. At finite depth the analogous cancellation shows
+the planning cost is equivalently the cost with terminal \(V_m\)
+and stage cost
+\(\ell(x,u)-[\ell_\beta(x)+P_\beta V_m(x)-V_m(x)]+e_m w(x,u)\),
+up to subtracting \(V_m(x)\). This objective implements the
+envelope while the physical evaluation still uses \(\ell\).
+
+Take the filtration and selected depths and plans in the
+manuscript. The conditional shift identity at the old depth is
+\begin{equation}
+ \E[C_{m_t}^{\mathrm a}(X_{t+1},\sh\mathbf p_t)\mid\F_t]
+   =C_t-\bar A_{m_t}(X_t,U_t).
+ \label{eq:shift-expect}
+\end{equation}
+The current root cost is \(\F_t\)-measurable, all unchanged
+terms have the conditional future law, and the appended
+baseline contribution is zero. Since \(m_{t+1}\ge m_t\),
+the same shifted plan has no larger cost at the new depth.
+The acceptance rule makes \(D_{t+1}\ge0\) pointwise, even
+if depth selection depends on the newly observed state.
+By definition \(C_{t+1}=C_{m_t}^{\mathrm a}(X_{t+1},\sh\mathbf p_t)
+-D_{t+1}\). Combining this fact with \eqref{eq:shift-expect},
+adding the conditional bias change, and substituting
+\(\bar A_{m_t}=A_\beta+\Delta_{m_t}\) yields
+\[
+ \ell(X_t,U_t)-J_\beta+\E[Z_{t+1}\mid\F_t]-Z_t
+       =-\Delta_{m_t}(X_t,U_t)-\E[D_{t+1}\mid\F_t].
+\]
+Both terms on the right are nonpositive. The sum of its
+unconditional expectations through \(t=T-1\) has boundary
+\(\E[Z_0-Z_T]\), which is bounded because the cost, bias,
+transport bound, and \(e_0\) are bounded and \(N\) is fixed.
+
+For the sample average, the difference between \(Z_{t+1}+D_{t+1}\)
+and its conditional expectation is a bounded martingale
+difference. The sum of these differences divided by \(T\)
+converges to zero almost surely, for instance by the bounded
+increment exponential inequality and Borel--Cantelli.
+Adding the difference to the preceding drift and telescoping gives
+\[
+ \frac1T\sum_{t<T}
+ [\ell(X_t,U_t)-J_\beta+\Delta_{m_t}(X_t,U_t)+D_{t+1}]
+ \longrightarrow 0
+ \quad\text{almost surely}.
+\]
+Using \(\Delta,D\ge0\) proves the sample upper bound. The
+same argument using only \(h_\beta\) along the baseline
+proves its sample time average equals \(J_\beta\). If
+\(\E[D_{t+1}\mid\F_t]\ge\gamma\) uniformly, the bounded
+martingale-difference law for \(D_{t+1}-\E[D_{t+1}\mid\F_t]\)
+gives a sample lower time average at least \(\gamma\),
+and taking expectations yields the same improvement. For
+a fixed stationary selection and any invariant law, integrating
+the drift cancels the \(Z\)-difference and gives the exact gap
+as the sum of the two mean deductions. Equality of a stage
+limit and this invariant mean requires a convergence argument
+for the initial state of interest.
+
+\paragraph{Objective slack.}
+If one accepts a feasible plan whose new-depth cost is at
+most the new shifted cost plus a nonnegative \(\eta_{t+1}\),
+then \(D_{t+1}\ge-\eta_{t+1}\) and the exact identities still
+hold. A sublinear sum of expected slacks preserves the expected
+time-average bound. A sublinear sum of realized slacks almost
+surely preserves the sample bound. If acceptance is instead
+tested against a strict trial update plus this slack, the
+expected bound improves by its trial margin with the same
+expected-slack condition. The sample improvement follows
+under the realized-slack condition when the trial saving is a
+bounded random variable with uniformly positive conditional mean.
+
+\section{Strict improvement and one-block feasibility}
+\label{app:innovation}
+
+At the realized successor \(Y\), let \(Q_Y(v)\) be the
+old-depth cost with the shifted tail fixed. Suppose the
+incumbent \(v^0\) is \(\F_t\)-measurable and both it and the
+trial \(v^*(Y)\) are feasible in the same representation.
+If the shifted plan starts with a baseline symbol, representing
+it by an equivalent parameter and inducing the same trajectories
+is sufficient. A convex feasible block and \(\lambda\)-quadratic
+growth give a decrease at least \(\lambda\|v^0-v^*(Y)\|^2\).
+In particular, strong convexity with modulus \(2\lambda\)
+on a convex feasible block implies this growth: apply the
+strong-convexity inequality on the segment from the constrained
+minimizer to the incumbent, use minimality, divide by the
+nonzero interpolation weight, and take it to zero.
+The norm can be the one induced by a fixed positive definite
+matrix. The new-depth test against the trial gives
+\[
+ D_{t+1}\ge Q_Y(v^0)-Q_Y(v^*(Y)).
+\]
+Indeed the new-depth trial cost is at most its old-depth
+cost. Conditional expectation and expansion of the square
+about \(\E[v^*(Y)\mid\F_t]\) give the manuscript's innovation
+bound. One may also update only a component and use its
+own restricted feasible block. As an alternative when a
+baseline symbol has no equivalent parameter, replace the
+first baseline symbol in the shifted plan by a shared
+parameter whose next states remain in \(X_f\). If the rest of
+the plan is kept, the trial decrease equals minus the single
+conditional mean envelope stage cost at that replacement.
+Testing against this trial or the shifted plan, whichever is
+cheaper, gives a nonnegative saving and a strict margin
+whenever its conditional mean is uniformly positive.
+
+\paragraph{Matrix form.}
+Suppose feasible offsets lie in a fixed set that contains the
+Euclidean ball of radius \(V_{\rm in}\) and lies in the ball
+of radius \(V_{\rm out}\). Assume all these offsets preserve
+the hard graph and the common domain \(X=X_f\) of radius
+\(R\). The conditional state mean update is \(Fz+Bv\) and
+\(M_F=\sum_{j\ge0}\|F^j\|<\infty\). If the stage objective has
+the form \(v^\top H_m v+2v^\top G_m z+\epsilon_m\|v\|_2\),
+then the objective for the shifted root block at \(Y=y\)
+has this same quadratic and norm term, and its linear
+coefficient is twice
+\[
+ G_m y+a,\qquad
+ a=\sum_{i=1}^{N-1}B^\top(F^{i-1})^\top G_m^\top v_i .
+\]
+For \(i\ge1\), the mean state coefficient of the first offset
+is \(F^{i-1}B\), which proves the formula. If
+\(\|G_m\|(R+\|B\|M_F V_{\rm out})\le\lambda_m V_{\rm in}\)
+and \(H_m\succeq\lambda_m I\), the unconstrained penalized
+minimizer is feasible. In fact, the stationarity equation
+\(2H_m v^*+2(G_my+a)+\epsilon_m s=0\) with
+\(s\in\partial\|v^*\|_2\) and its inner product with \(v^*\)
+give \(\|v^*\|\le\|G_my+a\|/\lambda_m\).
+The unpenalized affine optimum is \(v_{\rm lin}=-H_m^{-1}(G_my+a)\)
+and the same stationarity equation gives
+\(\|v^*-v_{\rm lin}\|_{H_m}\le\epsilon_m/(2\sqrt{\lambda_m})\).
+Centering a random vector by its conditional mean is an
+orthogonal projection in conditional \(L^2\) with the \(H_m\)
+norm, so it cannot increase the discrepancy. If the successor
+covariance is at least \(\Sigma\), then
+\[
+ \E[\|v_{\rm lin}-\E[v_{\rm lin}\mid\F_t]\|_{H_m}^2\mid\F_t]
+   \ge\tr(H_m^{-1}G_m\Sigma G_m^\top).
+\]
+The conditional \(L^2\) triangle inequality now lower bounds
+the analogous standard deviation of \(v^*\) by
+\([\sqrt{\tr(H_m^{-1}G_m\Sigma G_m^\top)}
+-\epsilon_m/(2\sqrt{\lambda_m})]_+\).
+Quadratic growth in \(\|\cdot\|_{H_m}\) yields its square
+as the strict saving bound. The proof uses no inverse of
+\(\Sigma\).
+
+\section{Uniform scalar improvement and the stage limit}
+\label{app:strictscalar}
+
+Use the scalar model of Section~\ref{app:scalar} and replace
+the true additive law by the stated density of \(z=4d\).
+It integrates to one and is even, with
+\(\E z^2=(3/16)(2/3)+(15/16)(2/5)=1/2\).
+Thus \(\E d^2=1/32\), and \(d\) has density at least \(3/4\)
+on \([-1/4,1/4]\). Use \(K=8/5\),
+\(u=-Kx+v\), \(|v|\le1/10\), with state clipping in
+the parameterization outside \(X\) so it is continuous into
+\(U\). All offsets are feasible on \(X=X_f=[-2,2]\):
+\[
+ |u|\le 33/10<4,\qquad
+ |x^+|\le(4/5)2+(5/4)(1/10)+1/4=79/40<2.
+\]
+The deterministic square in Section~\ref{app:scalar}
+telescopes and shows that the nominal controller uses the same
+\(\beta=-Kx\) at every horizon. Its true bias coefficient is
+\(p_\beta=84/19\). The finite coefficients and Lipschitz tail are
+\[
+ p_m=84/19-(8/19)(6/25)^m,\qquad
+ e_m=(32/19)(6/25)^m .
+\]
+Since \(\Lip(x^2)=4\) on the domain and the coefficient errors
+are geometrically decreasing with one sign, this \(e_m\)
+satisfies both bounds in \eqref{eq:tail-seminorms}.
+The synchronous action coupling gives \(w(x,u)=|v|\)
+because \(1+\eta>0\) and \(\E(1+\eta)=1\).
+Expanding the envelope gives
+\[
+ \bar A_m(x,-Kx+v)=H_m v^2+2c_m xv+e_m|v|,
+ \quad H_m=1+(33/32)p_m,\quad c_m=-8/5+(7/20)p_m .
+\]
+Baseline steps can be encoded by \(v=0\). Every fixed tail
+\(v_1,\ldots,v_{N-1}\) thus admits a feasible first-block
+update. Conditional mean propagation \(\E[X^+\mid x,v]=(2/5)x+v\)
+gives its linear coefficient \(2c_m(y+\kappa)\) with
+\(\kappa=\sum_{i=1}^{N-1}(2/5)^{i-1}v_i\), \(|\kappa|\le1/6\).
+Here \(41/8\le H_m\le845/152\) and \(1/19\le|c_m|\le1/5\).
+The unpenalized solution
+\(v_{\rm lin}=-c_m(y+\kappa)/H_m\) has magnitude at most
+\(52/615<1/10\). Thus the penalized minimizer is also feasible,
+obtained by reducing the magnitude by \(e_m/(2H_m)\) and
+truncating at zero. With \(\Var(Y\mid\F_t)\ge1/32\), the centered
+conditional \(L^2\) triangle inequality gives
+\[
+ \sqrt{\Var(v^*(Y)\mid\F_t)}
+    \ge |c_m|/(H_m\sqrt{32})-e_m/(2H_m).
+\]
+For \(m\ge4\), \(e_m^2\le(1/19)^2/32\), as is checked
+at \(m=4\) and persists by monotonicity. Quadratic growth
+with constant \(H_m\) and Section~\ref{app:innovation}
+give the saving
+\[
+ \gamma_{\rm scalar}\ge\frac{(1/19)^2}{4(845/152)32}
+ =\frac{1}{256880}.
+\]
+
+\paragraph{One-step minorization and limits.}
+If a stationary transition kernel dominates a common probability
+law with mass \(\alpha>0\), subtracting that common term
+gives a residual kernel with mass \(1-\alpha\).
+In total variation this yields a contraction of laws with
+factor \(1-\alpha\). Completeness yields a unique invariant law
+and convergence in total variation from every state. The
+expected cost of any bounded Borel stationary stage function
+then converges to its invariant mean.
+Here, for every stationary admissible offset feedback, the
+\(\eta=1/4\) branch has successor \((5/4)v+d\).
+The center magnitude is at most \(1/8\), so the transition
+density on \([-1/8,1/8]\) is at least \((1/4)(3/4)\).
+This interval yields the common mass \(3/64\), including for
+the nominal baseline. Compact offset boxes and continuous
+finite-horizon objectives give measurable stationary global
+minimizers for fixed \(N,m\). The saving estimate therefore
+bounds each invariant mean difference and the corresponding
+stage limits. For a history-dependent depth at least four,
+comparison with the trial instead gives the two time-average
+bounds of Section~\ref{app:suffix}.
+
+\section{Active hard constraint in the coupled example}
+\label{app:coupled}
+
+\paragraph{Model and hard feasibility.}
+For this original coupled example, take \(x^+=2x+Bu+d\),
+\(\ell=(4/5)\|x\|^2+\|u\|^2\), and \(V_0=4\|x\|^2\).
+The state and terminal balls have radius \(R_x=2\) and the
+input ball has radius \(4\). The independent \(d\) is uniform on
+the disk of radius \(D=1/4\). The actuator matrices \(3I/4,I,5I/4\)
+each have mass \(1/4\), and \(I\pm E_{12}/8,I\pm E_{21}/8\)
+each have mass \(1/16\). The centered matrix
+disturbance \(B-I\) and additive disturbance \(d\) obey the
+i.i.d.\ and origin-support requirements. Relative to the
+nominal input matrix \(I\), the shear perturbations \(E_{12}\)
+and \(E_{21}\) have different unique invariant lines, so there
+is no common one-dimensional invariant subspace. This excludes
+simultaneous scalar decoupling of the mode dynamics.
+The nominal square is
+\(\ell(x,u)+V_0(2x+u)-V_0(x)=5\|u+(8/5)x\|^2\).
+It proves that \(\beta(x)=-(8/5)x\) is the unique optimal
+physical first action for the nominal MPC at every horizon.
+It remains feasible if the mixed row is also enforced in the
+nominal calculation.
+
+Take the offset parameterization
+\(\psi(x,(v_a,v_b))=-(8/5)\operatorname{proj}_{X}(x)+v\),
+\(v=(v_a+v_b,v_a-v_b)^\top\) and
+\(|v_a|,|v_b|\le1/25\).
+It is continuous into \(U\), since
+\(\|v\|\le(3/2)(2/25)\) on the original parameter box.
+The imposed graph row is \(|v_a|\le A_0=1/4000\) on \(X\).
+It yields exactly the feasible box
+\(\{|v_a|\le A_0,\ |v_b|\le B_0=1/25\}\) on the comparison
+domain. Indeed all such offsets satisfy the row and
+\(\|v\|\le(3/2)(A_0+B_0)<1/10\), hence \(\|u\|<4\).
+With \(F_B=2I-(8/5)B\), the three scalar modes give norms
+\(4/5,2/5,0\), and the shear modes have norms at most
+\(2/5+(8/5)(1/8)=3/5\). Every input matrix has norm at most
+\(5/4\). Consequently
+\[
+ \|x^+\|\le(4/5)R_x+(5/4)(1/10)+D=79/40<2 .
+\]
+This proves feasibility for every disturbance path and at
+every prediction stage, including the terminal domain.
+The baseline offset zero and the original terminal sublevel
+set give the terminal ingredients. In these coordinates a
+baseline suffix is equivalent to a zero offset suffix, and
+the all-shared offset box includes every suffix plan.
+
+\paragraph{Finite evaluation.}
+The balanced signs and shears give
+\[
+ \E B=I,\qquad \E(B^\top B)=\tfrac{529}{512}I,\qquad
+ \E(F_B^\top F_B)=\tfrac{49}{200}I .
+\]
+For example, the scalar modes contribute \(1/32\) to the
+variance matrix \(\E[(B-I)^\top(B-I)]\), and the four shears
+contribute \(1/512\). The quadratic bias coefficient is
+\(p_\beta=(84/25)/(1-49/200)=672/151\), the additive covariance
+is \(I/64\), and \(J_\beta=p_\beta\,\E\|d\|^2\).
+Starting at \(p_0=4\), put
+\[
+ p_m=p_\beta-(68/151)(49/200)^m,\qquad
+ e_m=4(68/151)(49/200)^m .
+\]
+Again the quadratic coefficient error gives both seminorm
+bounds in \eqref{eq:tail-seminorms}. The synchronous
+coupling has expected displacement at most
+\(\E\|B\|\|v\|\le(33/32)\|v\|\); here the scalar modes have
+norms \(3/4,1,5/4\) and the remaining mass \(1/4\) has input
+norm at most \(9/8\). Use \(w=(99/64)(|v_a|+|v_b|)\) and
+\(q_m=(99/64)e_m\). This majorizes the action transport since
+\(\|v\|\le(3/2)(|v_a|+|v_b|)\).
+Writing \(z_a=(z_1+z_2)/2,\ z_b=(z_1-z_2)/2\), direct
+expansion of the advantage envelope yields
+\begin{align*}
+ \bar A_m(z,\beta(z)+v)
+  &=2H_m(v_a^2+v_b^2)+4c_m(z_a v_a+z_b v_b)
+     +q_m(|v_a|+|v_b|),\\
+ H_m&=1+\tfrac{529}{512}p_m,&
+ c_m&=-\tfrac85+\tfrac{111}{320}p_m .
+\end{align*}
+In the cross coefficient,
+\(\E(B^\top F_B)=(2-(8/5)(529/512))I=(111/320)I\).
+For \(m\ge5\), \(5\le H_m\le28/5\),
+\(1/18\le |c_m|\le3/50\), \(c_m<0\), and \(q_m\le1/400\).
+The bounds follow by evaluating the applicable endpoint at
+\(p_5\) or \(p_\beta\) and using \(q_m\le q_5\).
+
+\paragraph{Constrained block and activation.}
+The conditional mean state update is \((2/5)z+v\).
+For a fixed offset tail after the root, the cost in each
+coordinate \(i\in\{a,b\}\) is
+\[
+ 2H_m v_i^2+4c_m(y_i+\kappa_i)v_i+q_m|v_i|,
+ \qquad
+ \kappa_i=\sum_{j=1}^{N-1}(2/5)^{j-1}v_{j,i}.
+\]
+In each coordinate the minimizer is obtained by soft-thresholding
+\(-c_m(y_i+\kappa_i)/H_m\) by \(q_m/(4H_m)\), then clipping to
+its feasible interval. This follows directly from the scalar
+subgradient equation and convexity. In coordinate \(a\), the
+tail shift satisfies \(|\kappa_a|\le 1/2400\). If
+\(|y_a|\ge 1/20\), then
+\[
+ |c_m(y_a+\kappa_a)|-q_m/4
+ \ge (1/18)(1/20-1/2400)-1/1600
+ > (28/5)A_0 .
+\]
+The optimizer therefore clips to \(|v_a|=A_0\). Every globally
+optimal plan must minimize the first block with its own tail
+fixed, so the mixed row binds whenever the executed state is
+in this region. The strict inequality proves the row changes
+the block optimizer.
+
+For coordinate \(b\), \(|\kappa_b|\le1/15\) and
+\(|y_b|\le\sqrt 2<3/2\), so the unpenalized minimizer has
+magnitude bounded by
+\((3/50)(3/2+1/15)/5<1/25\).
+The penalized minimizer is also feasible, regardless of whether
+the \(a\)-row binds. The conditional variance of \(Y_b\) is at
+least \(1/128\), since \(d\) is independent of \(B\) and the
+history and \(\Var((d_1-d_2)/2)=1/128\). The threshold test
+\[
+ (1/400)^2 < 4(1/18)^2/128
+\]
+shows \(q_m/(4H_m)\le |c_m|/(2H_m\sqrt{128})\).
+Centering and using the conditional \(L^2\) triangle inequality
+therefore gives
+\(\sqrt{\Var(v_b^*(Y)\mid\F_t)}
+\ge |c_m|/(2H_m\sqrt{128})\).
+Since the scalar objective grows at least as \(2H_m\)
+times the squared displacement, a global minimizing update
+has conditional saving at least
+\[
+ 2H_m\frac{c_m^2}{4H_m^2\,128}
+ \ge \frac{(1/18)^2}{2(28/5)128}=\frac{5}{2322432}.
+\]
+One can hold the first \(a\)-coordinate and the entire shifted
+tail fixed in this trial because robust feasibility is the
+product box in offset coordinates. This proves the strict
+expected and almost-sure time-average gap via
+Section~\ref{app:suffix}.
+
+\paragraph{Stationary probability and stage limit.}
+For fixed \(N,m\), the continuously parameterized cost over
+the compact feasible offset box admits a Borel stationary
+global minimizing selection. Under any admissible stationary
+policy, the \(B=(5/4)I\) branch yields \((5/4)v+d\), with
+center norm at most \(1/8\). The transition density therefore
+dominates \(4/\pi\) on the disk of radius \(1/8\), after
+accounting for the probability \(1/4\) of this branch.
+The resulting common mass is \(1/16\).
+The total variation argument in Section~\ref{app:strictscalar}
+gives convergence of both stationary feedbacks' expected
+stage costs from every initial state. Their limit difference
+is bounded by the certified saving. The rectangle
+\([3/50,2/25]^2\) is inside the common disk and lies in the
+positive binding region. Its area is \(1/2500\), so every
+stationary law of a minimizing feedback puts mass at least
+\(4/(2500\pi)>1/2500\) there.
+
+\section{Sharp certificates for the original shared problem}
+\label{app:sharp-structure}
+
+\subsection*{Original and enhanced claims}
+Section~\ref{app:append} gives the exact shared-append cost and
+original drift once the saving from full reoptimization is supplied.
+The enhanced result bounds that saving using a feasible inner trial
+and an outer relaxation, and gives the exact root-action threshold
+for two steps. The pointwise quadratic-tail formula uses the same
+feasible greedy action and curvature as Section~\ref{app:append}.
+The general comparison of savings also applies with the true
+conditional append minimum for an arbitrary original
+parameterization. Its one-sided quadratic models are certificate
+inputs, and every bound remains valid if the feasible set is
+nonconvex. The convex root test below is a specialization of the
+general threshold.
+
+\subsection*{Reoptimization bounds and exactness}
+Condition on the first successor \(y\) and the chosen old plan.
+The best feasible append gives the modified shifted plan \(p^0\).
+Write \(F\) for the full original feasible set of plans at \(y\);
+all the inequalities below are in a common coordinate system for
+these plans. With the exact-bias objective \(q\),
+\[
+ S(x,y)=\sup_{z\in F-p^0}\bigl[q(p^0)-q(p^0+z)\bigr].
+\]
+A lower bound on \(S\) results from restricting \(z\) to a set
+\(I\subseteq F-p^0\) and subtracting an upper model for
+\(q(p^0+z)-q(p^0)\). An upper bound follows by using a lower model
+on \(F-p^0\), and taking the supremum of its negative on \(O\supseteq F-p^0\).
+Assume the upper and lower models are, respectively,
+\(2g_\pm^\top z+z^\top M_\pm z\) with \(M_\pm\succ0\). Then for
+either model, completing the square gives
+\[
+ \sup_{z\in D}[-2g^\top z-z^\top Mz]
+ =g^\top M^{-1}g-\operatorname{dist}_M(-M^{-1}g,D)^2 .
+\]
+No convexity is needed to take this supremum. The incumbent
+zero belongs to both sets, so the bounds are nonnegative.
+Subtracting these bounds on \(S\) from the append cost gives
+the occupation bracket in the manuscript by the drift in
+Section~\ref{app:append}. In a finite time sum, the lower and
+upper sums of \(B-s^+\) and \(B-s^-\), respectively, have the
+same correction
+\(\sum_{t<T}\mathbb E\zeta(X_t)+L(x_0)-\mathbb E L(X_T)\).
+All comparisons use the achieved old plan and its own conditional
+law, so approximation of the reoptimized plan is not treated as
+an approximation to the occupation. In invariant expectation the
+boundary term vanishes.
+
+For the upper certificate, exactness holds if there is a feasible
+outer-model maximizer at which the lower model is exact. For the
+lower certificate, exactness holds if the inner trial contains a
+true reoptimizer at which the upper model is exact. Consequently, if
+the objective is exactly quadratic and all three sets retain
+the same projection point onto the displacement set, both endpoints
+equal \(S\). The projection may lie on a hard face. If an outer
+constraint is deliberately discarded, its distance decreases and
+the resulting upper bound can be strictly larger. The condition
+giving equality is a condition on the optimizer, so agreement of
+the entire inner and outer sets is unnecessary.
+
+\subsection*{Root profile and exact threshold}
+With \(N=2\), the distribution of the second state depends on the
+physical first action, not on which first parameter realizes it.
+Write \(\mathcal U_2(x)\) for the feasible first actions and
+\(\mathcal E_x(u)\) for the remaining shared parameter set for
+a fixed \(u\). Apply the calculation in Section~\ref{app:append}
+to \(\Gamma_{x,u}\) and \(\mathcal E_x(u)\). For an exact bias the
+expected original cost differs from the expected advantage sum by
+\(2J_\beta+h_\beta(x)\). Partial minimization over the second
+parameter therefore gives the root profile
+\[
+ \Phi_x(u)=A_\beta(x,u)+R_x(u),\qquad
+ R_x(u)=-\Gamma_{x,u}d_\beta
+       +\Gamma_{x,u}\|\alpha-\bar\alpha_x(u)\|_H^2
+       +\operatorname{dist}_{\bar H_x(u)}(\bar\alpha_x(u),\mathcal E_x(u))^2.
+\]
+In the actually shifted problem with horizon two the fixed first
+action \(u_0(y)\) leaves only the append parameter to optimize.
+Consequently
+\(S(x,y)=\Phi_y(u_0(y))-\min_{u\in\mathcal U_2(y)}\Phi_y(u)\).
+This equation identifies which curvature chart and feasibility
+certificates can be used in the preceding result. At a longer
+horizon the old shift may also have a positive tail saving at
+fixed first action, which the full-plan bracket retains.
+
+Assume \(A_\beta(x,u)=\|u-b\|_{H_x}^2\) with \(b=\beta(x)\),
+\(H_x\succ0\). If \(b\notin\mathcal U_2(x)\), all such root
+advantages are positive. Otherwise the sign of
+\[
+ \Phi_x(u)-\Phi_x(b)=\|u-b\|_{H_x}^2-[R_x(b)-R_x(u)]
+\]
+directly gives necessity and sufficiency of the threshold,
+including strict violation, strict minimality, and equality at
+a tied feasible action. If \(R_x\) and \(\mathcal U_2(x)\) are
+convex and there exists \(u\) with \(R_x(u)<R_x(b)\), the
+feasible chord \(u_\theta=(1-\theta)b+\theta u\) has a decrease
+of at least \(\theta[R_x(b)-R_x(u)]\) in tail cost and pays
+\(\theta^2\|u-b\|_{H_x}^2\) in root advantage. Some
+\(0<\theta\le1\) gives a strict profile reduction. If \(b\)
+minimizes \(R_x\), the positive definite quadratic ensures
+the unique root is \(b\). If a trial improves the profile by
+\(\delta>0\) and the positive tail reduction is bounded by
+\(L\|u-b\|_{H_x}\) on the feasible set, every minimizing root
+has \(\|u^*-b\|_{H_x}\ge\delta/L\). Indeed its profile
+improvement is at least \(\delta\) and at most its tail cost
+reduction. This supplies a quantitative certificate when a
+slope bound is available.
+
+For a convex hard joint graph, affine \(Y\) in \(u\) conditional
+on each disturbance, affine \(\alpha\), and constant \(H\),
+the centered target offset is affine in \(u\) pointwise.
+Its mean squared \(H\)-norm is convex quadratic. Also
+\(\bar\alpha_x(u)\) is affine, and the squared distance term
+is the value of jointly convex quadratic minimization over the
+shared offset with the hard joint graph. Convex combinations of
+feasible pairs or their arbitrarily near-optimal choices prove
+that this value is convex. If \(\beta\) is pointwise greedy on
+the tail support, the greedy benefit term is zero and the whole
+\(R_x\) is convex. This argument permits positive distance and
+changing active sets.
+
+The true stationary excess is the invariant integral of
+\(\|u-b\|_{H_x}^2\) when this advantage formula holds throughout
+the common domain. Thus any certified strict-deviation set with
+positive invariant mass forces reversal, including if rejection
+of \(b\) is due to root infeasibility. For arbitrary initial
+states use \eqref{eq:finite-telescope} with the corresponding
+finite occupation. The same sample association has bounded
+bias and martingale corrections.
+
+In Section~\ref{app:shared}, the exact two-step root profile
+at a given \(y\) is a constant plus
+\((9/4)[1+t(k-b)^2](u-g y)^2\). Every first root \(g y\) used
+in that expression and its optimal shared tail are feasible.
+The exact quadratic inner and outer certificates can therefore
+take this root as their common projection. This recovers
+the exact reoptimization saving of Section~\ref{app:shared}
+and the gap \(7203/886881350144\). The root criterion is sharp
+for arbitrary feasible profiles through its necessity as well
+as sufficiency, and the curvature bounds are sharp when the
+stated equalities are attained.
+
+\section{Residual-based repair without a mixing hypothesis}
+\label{app:residual-change}
+
+\subsection*{Original and enhanced claims}
+Section~\ref{app:suffix} assumes a family of decreasing
+upper advantages, constructed there from summable reference
+mixing and Lipschitz residual bounds. Its compatible suffix,
+terminal-domain admissibility of the baseline, and true kernel
+are kept here. The new identity allows changing, signed error
+relative to the true advantage by charging an observable
+change of planning objective and a baseline Bellman residual.
+A triangular average of finite backups then yields the claimed
+rates using the original standing bounded Poisson bias. The
+decreasing-envelope result still follows for its full adaptive
+depth class.
+
+\subsection*{Realized shift and budget identity}
+Given \(\mathcal F_t\), freeze \(v_t\) and \(\rho_t\) for
+all predictions. All their relevant values and the true
+stage cost are uniformly bounded. On the shifted plan
+from \(Y\), terminal admission corresponds to the original
+conditional subtree and the extra baseline step keeps the
+state in \(X_f\), including for paths of probability zero in
+the disturbance support. A fully baseline plan shifts into
+another fully baseline plan. Thus the shifted plan is
+feasible. By \(a_{v_t}(x,\beta(x))+\rho_t(x,\beta(x))=0\),
+the old plan score after shift has conditional mean equal
+to its current score minus its first scored stage. Since
+\(a_v(x,u)=\ell(x,u)+(P_u-I)v(x)-r_v(x)\), adding
+\(v_t(Y)\) and subtracting \(v_t(X_t)\) gives
+\[
+ \mathbb E[Z_t(Y,p^s)\mid\mathcal F_t]-\mathcal Z_t
+   =-\ell_t+r_{v_t}(X_t)-\rho_t(X_t,U_t).
+\]
+The selected new value is \(Z_t(Y,p^s)+K_{t+1}-S_{t+1}\).
+This proves the conditional drift. Telescoping \(P_u v-v\)
+over the finite prediction on any given \(x,p\) gives
+\[
+ Z_t(x,p)=\mathbb E_{x,p}\left[
+      v_t(X_N)+\sum_{i<N}(\ell(X_i,U_i)-r_{v_t}(X_i)+\rho_t(X_i,U_i))
+                                  \right].
+\]
+Subtract this formula at the two objectives on the same shifted
+plan to obtain the change charge. Both formulas are unaffected
+by common additive constants in the inner stage score, using
+the same normalization in the stored potential.
+
+Define the martingale difference to be
+\(Z_t(Y,p^s)-\mathbb E[Z_t(Y,p^s)\mid\mathcal F_t]\).
+It is bounded at each fixed horizon by a common deterministic
+constant. Its sum \(M_T\) has expectation zero and \(M_T/T\to0\)
+almost surely by the bounded martingale-difference law.
+Writing \(\ell_t=\ell(X_t,U_t)\) and
+\(\rho_t^{\rm act}=\rho_t(X_t,U_t)\), exact sample summation is
+\begin{equation}
+ \sum_{t<T}(\ell_t-J_\beta+S_{t+1})
+  =\mathcal Z_0-\mathcal Z_T + M_T
+    +\sum_{t<T}[r_{v_t}(X_t)-J_\beta-\rho_t^{\rm act}+K_{t+1}].
+ \label{eq:sample-budget}
+\end{equation}
+This equality also shows how cumulative solver slack can be
+absorbed using a lower bound on the saving. For fixed \(v\)
+and zero penalty, the average excess above the baseline is at
+most \(\sup r_v-J_\beta\) minus the savings, up to the boundary
+and martingale terms. Along the feasible baseline, summing
+\(r_v\) is equivalent in expectation to summing \(\ell_\beta\)
+up to the potential boundary. The bounded baseline bias gives
+the baseline time average \(J_\beta\). Hence
+\(\inf r_v\le J_\beta\le\sup r_v\) without assuming an invariant
+law, and the one-sided residual upper bound is at most the
+computable oscillation. An invariant candidate law at fixed
+\(v\) cancels the storage term and gives the exact stationary
+residual-minus-saving equality. Conditional lower savings
+bounds pass to sample lower savings averages by another
+bounded martingale-difference sum.
+
+For the original decreasing score, take \(v_t=h_\beta\) and
+\(\rho_t=\bar A_{m_t}-A_\beta\). This realizes precisely the old
+planning objective, with nonnegative observed \(\rho_t^{\rm act}\)
+and \(r_{v_t}=J_\beta\). The charge \(K\) is nonpositive by
+score monotonicity at the retained shifted plan. This argument
+recovers the old schedule, including adaptive jumps and the
+exact-bias limit.
+
+\subsection*{Weighted policy evaluation}
+Write \(P=P_\beta\), \(g=V_0-h_\beta\), and
+\(d=\operatorname{osc}(g)\). Iterating the Poisson equation
+gives \(W_j=h_\beta+jJ_\beta+P^j g\). All \(P^j g\) take
+values in \([\inf g,\sup g]\). Let \(G_m\) be their triangular
+average with weights \(w_{mj}=2(m-j)/(m(m+1))\) for \(j<m\).
+The normalized \(v_m\) is \(h_\beta+G_m\) centered at the fixed
+state. Discrete summation of differences gives
+\[
+ (P-I)G_m=\frac{2}{m(m+1)}\sum_{j=1}^m P^j g
+                            -\frac{2}{m+1}g .
+\]
+This proves the residual bound \(2d/(m+1)\). The successive
+difference of the arithmetic averages of \(P^jg\) over
+\(j=1,\ldots,m\) has norm at most \(d/(m+1)\), since it replaces
+a fraction \(1/(m+1)\) by another value in the common interval.
+The difference of \(2/(m+1)\) and \(2/(m+2)\) is
+\(2/[(m+1)(m+2)]\). The triangle inequality gives the residual
+difference bound \(4d/[(m+1)(m+2)]\).
+
+For the potential difference, the next triangular weight
+vector is \(m/(m+2)\) times the old vector extended with a zero,
+plus \(2/(m+2)\) times the uniform weights over \(j=0,\ldots,m\).
+The difference between the two centered averages has magnitude
+at most \(2d\) at any state, yielding \(4d/(m+2)\). Moreover
+\(\|v_m\|_\infty\le\operatorname{osc}(h_\beta)+d\), independently
+of the depth. These bounds involve the analytical \(g,d\)
+only in the proof. Computing the weights and planning costs
+uses \(V_0,\ell_\beta,P_\beta\) and the common anchor.
+
+Use \(m=t+1\) and \(\rho=0\). The contribution of the next
+objective change is bounded above by
+\(\|v_{m+1}-v_m\|_\infty+N\|r_{v_{m+1}}-r_{v_m}\|_\infty\).
+The sum of the second terms is at most \(2dN\), since
+\[
+ \sum_{m=1}^{T}\frac1{(m+1)(m+2)}=\frac12-\frac1{T+2}.
+\]
+Together, the residual and potential terms are bounded by
+\(6d\log(T+2)\) using integral bounds on the harmonic sums.
+Insert these inequalities into \eqref{eq:sample-budget}, and
+take expectations when appropriate. The absolute storage
+is at most \(N(2L+c)+c\) if \(|\ell|\le L\) and
+\(c=\operatorname{osc}(h_\beta)+d\), because the action-kernel
+difference is bounded by the oscillation of \(v_m\).
+Thus the cumulative expectation is \(O(N+\log T)\) above
+the reference even before deducting savings. Dividing by
+\(T\) at fixed \(N\) gives the expected and almost-sure
+time-average guarantees. There is no stage-cost convergence
+claim in this argument. The scalar and active coupled
+stage limits follow by their separate contraction or
+minorization arguments in Sections S1, S4, S7, S8 and S12--S14.
+
+To distinguish the new hypotheses, consider an invariant
+two-state domain with deterministic baseline that swaps
+the two states. If the stage costs of that baseline are
+\(0\) and \(2\), then \(J_\beta=1\) and \(h_\beta=(-1/2,1/2)\).
+Its two laws from distinct roots never approach each other
+in \(W_1\). The weighted-evaluation result applies and the
+actual baseline stage expectations can alternate indefinitely.
+
+\subsection*{The same active hard graph under triangular evaluation}
+
+Use the coupled system from Section~\ref{app:coupled}.
+Its normalized triangular potential is \(p_m^\triangle\|x\|^2\)
+up to a constant, where, with \(\theta=49/200\),
+\[
+ p_m^\triangle=\frac{672}{151}
+      -\frac{68}{151}\sum_{j<m} w_{mj}\theta^j .
+\]
+All weights are nonnegative, so \(4\le p_m^\triangle\le672/151\).
+Their maximum is \(2/(m+1)\). Thus the offset curvature is between
+\(5\) and \(28/5\), and the magnitude of the cross coefficient
+satisfies, for \(m\ge6\),
+\[
+ \frac1{18}\le |c_m|\le
+ \frac{17}{302}
++\frac{(111/320)(68/151)\,2}{7(1-49/200)} <\frac18 .
+\]
+The unpenalized \(b\)-block minimizer of the shifted plan at \(y\)
+is \(-c_m(y_b+\kappa_b)/H_m\), by the same conditional mean
+calculation as in Section~\ref{app:coupled}. Its magnitude is at
+most \((1/8)(3/2+1/15)/5<1/25\), independently of the retained
+tail and the binding \(a\)-row. With the new depth chosen by the
+deterministic schedule, this response has conditional variance at
+least \(c_m^2/(128H_m^2)\). Its quadratic growth \(2H_m\) therefore
+gives a conditional saving at least
+\[
+ \frac{2(1/18)^2}{128(28/5)}=\frac5{580608}.
+\]
+An exact new plan optimizer beats the trial at the new objective,
+as required in the definition of \(S_{t+1}\). The finitely many
+depths below six affect only a transient. The identity
+\eqref{eq:sample-budget} and the saturated residual-change bound
+then give the stated expected and almost-sure time-average
+margin in this same coupled model.
+
+\section{Scope of the Lean verification}
+\label{app:formal}
+
+The archived Lean~4 source uses finite scenario sums for
+the scalar weighted shared minimum and the conditional
+drift. Its hard feasibility predicate is recursive and
+quantifies over every disturbance in the given disturbance
+type. The verified ordering implications include the
+root secant test, the effect of upper and lower replanning
+certificates, conditional innovation savings, and strict
+finite-budget ordering. The triangular weight calculation
+uses discrete summation by parts over every finite depth.
+The scalar gaps, exact shared quadratic profile, the gaps from
+Sections~\ref{app:large}--\ref{app:sector}, the hard-sector lower-bound
+arithmetic, and the coupled margin constants from both plants are checked
+over the rationals.
+
+The accompanying verification log lists the dependencies
+of the twenty checked statements. The recursive shift
+theorem has no axiom dependencies. The other listed
+statements use only \texttt{propext}, \texttt{Classical.choice},
+and \texttt{Quot.sound}. The continuous-law and matrix
+formulas, the almost-sure asymptotic step, the stage-convergence
+arguments, and the parameter-region proof are analytical.
+
+\section{Larger exact-bias reversals at horizons two and three}
+\label{app:large}
+
+\subsection*{Calibration and exact root profile}
+
+Use units in which the baseline gain is one and the nominal input
+coefficient is \(\nu>0\). Consider
+\begin{align}
+ x^+&=a x+(\nu+\eta)u+d,&
+ \ell(x,u)&=q x^2+r u^2-2s x u, \nonumber\\
+ H&=r+\nu^2+t,&
+ q&=1-a^2+H,\qquad s=a\nu+H .
+ \label{eq:large-model}
+\end{align}
+The disturbances \(\eta,d\) are independent, centered and drawn
+i.i.d.\ in time, with respective variances \(t,\sigma\).
+Use \(X=X_f=[-1,1]\), \(U=[-2,2]\), \(Z=X\times U\),
+\(\Vset=[-1/3,1/3]\), and
+\(\psi(x,v)=b\operatorname{clip}_{[-1,1]}(x)+v\).
+The terminal backup is \(\kappa_f(x)=\psi(x,0)\), equal to \(bx\)
+on \(X\). Define \(\mu=a+\nu\) and
+\(M=q-s^2/r\). Direct expansion gives
+\begin{align}
+ M&=1-\mu^2-t-(\mu\nu+t)^2/r,\nonumber\\
+ \ell(x,u)+P_u(x^2)(x)-x^2-\sigma&=H(u-x)^2 .
+ \label{eq:large-poisson}
+\end{align}
+For \(r,M>0\) we have \(\ell(x,u)\ge M x^2\). If \(x\mapsto x\)
+keeps \(X\) invariant, then \(h_\beta=x^2\) is its Poisson bias
+with \(J_\beta=\sigma\). Telescoping \eqref{eq:large-poisson} on
+the bounded domain proves true expected average-cost optimality
+among feasible policies starting in \(X\).
+
+The nominal Bellman map and its gain are
+\begin{equation}
+ T_{\rm d}(P)=q+a^2P-\frac{(s-a\nu P)^2}{r+\nu^2P},\qquad
+ j(P)=\frac{s-a\nu P}{r+\nu^2P}.
+ \label{eq:large-nominal}
+\end{equation}
+Put \(C=q+(a/\nu)^2 r+2a s/\nu\) and \(P_*=1+t/(\nu\mu)\)
+when \(\mu\ne0\). Then \(j(P_*)=1\), and
+\begin{equation}
+ T_{\rm d}(P)=\frac{rM+\nu^2 C P}{r+\nu^2 P},
+ \qquad
+ T_{\rm d}^{-1}(y)=\frac{r(y-M)}{\nu^2(C-y)}
+ \quad (M<y<C).
+ \label{eq:large-inverse}
+\end{equation}
+Set \(p_2=T_{\rm d}^{-1}(P_*)\), \(p_3=T_{\rm d}^{-1}(p_2)\),
+and use \(V_{0,N}(x)=p_N x^2\) for the original nominal
+problem at \(N=2,3\). When the zero-disturbance trajectories
+generated by the gains \(j(P_*),j(p_2)\), and, at \(N=3\),
+\(j(p_3)\) meet the constraints, the unconstrained optimum is
+also the unique constrained nominal optimum. This gives the
+actual nominal feedback \(\beta(x)=x\) for each horizon.
+For a terminal coefficient \(P>0\), the nominal backup
+difference divided by \(x^2\) at \(x\ne0\) is
+\begin{equation}
+ H(1-b)^2-tb^2+(P-1)((a+\nu b)^2-1).
+ \label{eq:large-descent}
+\end{equation}
+
+The stochastic comparisons use the exact \(h_\beta=x^2\).
+For a physical root \(u\) and next state \(Y\),
+\(\E[Y]=a x+\nu u\) and \(\Var(Y)=tu^2+\sigma\).
+With \(\delta=1-b\), minimizing
+\(H\,\E[(v-\delta Y)^2]\) over the real line gives
+\(v=\delta(a x+\nu u)\) and \(H\delta^2(tu^2+\sigma)\).
+The resulting relaxed two-step root profile is
+\(H[(u-x)^2+\delta^2(tu^2+\sigma)]\). Its unique minimizing root
+is \(gx\), where
+\begin{equation}
+ \alpha=t\delta^2,\qquad g=\frac{1}{1+\alpha}.
+ \label{eq:large-gain}
+\end{equation}
+The two offsets for this root are \((g-b)x\) and
+\(\delta(a+\nu g)x\). When feasible, they attain the lower bound
+from the relaxed profile, so every optimizer has root \(gx\).
+The tail charge drops by \(H\alpha(1-g^2)x^2\) from \(x\) to
+\(gx\). This exceeds the root advantage \(H(1-g)^2x^2\) by
+\(H\alpha^2 x^2/(1+\alpha)\) whenever \(x\ne0\) and \(\alpha>0\).
+At horizon three allow either a third shared offset or a switch
+to \(\beta\) at the third slot. Appending \(\beta\) gives zero
+third advantage. A shared third offset has expected advantage
+at least \(H\delta^2\sigma>0\), since the conditional variance
+of its state given the preceding state and input is at least
+\(\sigma\). Every feasible first two slots satisfy the
+two-step lower bound, and the optimal two-step plan followed
+by \(\beta\) attains it. The three-step root is therefore also \(gx\).
+
+For \(u=jx\), the true second moment satisfies
+\(\E X_{i+1}^2=c_j\E X_i^2+\sigma\) with
+\(c_j=(a+\nu j)^2+t j^2\). For \(j=1,g\), robust contraction
+gives \(c_j<1\). Thus the stage expectations converge from
+every \(x\in X\), since each is a constant times \(\E X_i^2\).
+Taking limits in \eqref{eq:large-poisson} yields
+\begin{equation}
+ \Delta=J_g^{\mathrm e}-J_\beta^{\mathrm e}
+   =\frac{\sigma H(1-g)^2}{1-c_g},\qquad
+ \frac{\Delta}{J_\beta^{\mathrm e}}
+   =\frac{H}{1-c_g}
+      \left(\frac{t(1-b)^2}{1+t(1-b)^2}\right)^2 .
+ \label{eq:large-gap}
+\end{equation}
+The expected time averages have the same limits by Ces\`aro
+convergence.
+
+\subsection*{Two rational points}
+
+In each row below, the true law assigns masses
+\(t/[\tau_-(\tau_-+\tau_+)]\),
+\(1-t/(\tau_-\tau_+)\), and
+\(t/[\tau_+(\tau_-+\tau_+)]\) at \(-\tau_-,0,\tau_+\),
+respectively. These masses are positive and give variance \(t\).
+Independently, \(d\) has masses \(1/4,1/2,1/4\) at \(-D,0,D\).
+Take \(D=3/40\) in both rows, so \(\sigma=9/3200\).
+\[
+\begin{array}{lrrrrrrr}
+\hline
+\text{Actuator modes}&a&\nu&b&r&t&\tau_-&\tau_+\\
+\hline
+\text{Signed}&13/40&1/40&3/4&9/2&13/20&6/5&11/20\\
+\text{Positive}&-47/20&37/20&5/4&9/4&11/40&3/8&3/4\\
+\hline
+\end{array}
+\]
+The zero disturbance has positive mass. The sets are compact and
+contain the required origins, \(f(0,0,0)=0\), and the stage cost
+and parameterization are continuous with \(\psi(x,v)\in U\).
+Both rows have \(r>0,\ M>13/100\). The thresholds for the
+terminal sublevel sets are \(p_N\) and \(1\) for the nominal and
+exact-bias problems, respectively. The rational expressions
+\eqref{eq:large-inverse} give \(655<p_2<656,\ 19255<p_3<19256\)
+in the signed row and \(0.948<p_2<0.949,\ 10.275<p_3<10.277\)
+in the positive row. The nominal inputs on the predicted paths
+have magnitude below \(21/20\) in both rows and all successor
+states on those paths have magnitude at most \(1/2\). These
+bounds follow by sequential multiplication by \(a+\nu j(P)\)
+from the initial \(x\). In \eqref{eq:large-descent}, direct
+substitution gives a negative coefficient for \(P=1,p_2,p_3\)
+in each row.
+
+For an actuator mode \(F=\nu+\eta\), the next-state radii at
+gains \(1,b,g\) are the maxima of \(|a+Fj|+D\).
+For the optimal shared tail, write \(w=\delta(a+\nu g)\).
+The second-state radius is
+\begin{equation}
+ \max_{F_0,F_1}
+ \bigl(|(a+F_1 b)(a+F_0g)+F_1 w|+|a+F_1 b|D+D\bigr).
+ \label{eq:large-robust}
+\end{equation}
+This follows by maximizing the absolute value of an affine
+function of \(x,d_0,d_1\) over their endpoint values at fixed
+modes. The four radii for \(\beta,\kappa_f,g\), and the shared
+tail are bounded above by \(0.975,0.832,0.953,0.846\) in the signed
+row and by \(0.950,0.975,0.975,0.765\) in the positive row,
+respectively. The offset magnitudes satisfy \(|g-b|,|w|<1/3\).
+These bounds check every hard row, feasibility of the
+three-step baseline extension, and true robust invariance
+for all three applied feedbacks. Together with
+\eqref{eq:large-descent}, they give the terminal, hard-graph,
+and parameterization conditions of Assumptions~1--8.
+
+The gains in \eqref{eq:large-gain} are \(320/333\) and \(640/651\).
+The exact gaps in \eqref{eq:large-gap} at both horizons are
+\(321399/4046211200\) and \(287859/27242492800\), respectively,
+or \(2.82425\%\) and \(0.37570\%\) of the nominal stage limit.
+The positive row has actuator support
+\(\{59/40,37/20,13/5\}\).
+
+For the two-step controller the append penalty and reoptimization
+saving can also be evaluated separately. At the realized next state
+\(Y\), the shifted root is \(\hat u=bY+w x\) and the best new common
+offset is \(\delta(aY+\nu\hat u)\).
+This offset has magnitude at most
+\(|\delta|(|a+\nu b|\,\sup|Y|+\nu|w|)\), which is below
+\(1/3\) in both rows. Applying the mode bound
+\(|a+F b|\sup|X_2|+|F|\sup|\delta(aY+\nu\hat u)|+D\)
+puts the appended state strictly inside \(X\) in both rows.
+The conditional append penalty is \(H\delta^2(t\hat u^2+\sigma)\),
+and the saving at \(Y\) is \(H(1+\alpha)(\hat u-gY)^2\).
+With \(m=a+\nu g\), \(M_g=\sigma/(1-c_g)\), and
+\(B_g=t g^2 M_g+\sigma\), the limiting second moments of
+\(\hat u\) and \(\hat u-gY\) are
+\(m^2 M_g+b^2 B_g\) and \((1-g)^2m^2 M_g+(b-g)^2 B_g\).
+The signed row gives append and saving of about \(0.00220923\)
+and \(0.00212980\), respectively. The positive row gives
+about \(0.00193837\) and \(0.00192781\). Subtracting the
+two exact terms in either case gives the respective stage gap.
+
+\subsection*{Uniform magnitude on a parameter box}
+
+Keep \(a,\nu,r,\tau_-,\tau_+\) from the signed row and vary
+\begin{equation}
+ t\in[16/25,131/200],\qquad
+ b\in[149/200,151/200],\qquad D\in[7/100,2/25].
+ \label{eq:large-box}
+\end{equation}
+Use \eqref{eq:large-model} and \eqref{eq:large-inverse} at
+each point to set the costs and the original terminal weights.
+The masses remain positive since \(t<\tau_-\tau_+=33/50\).
+Substitution at the \(t\)-endpoints bounds \(M\) in \((0.1,0.2)\),
+\(C\) in \((900,901)\), and \(P_*\) in \((74,76)\), by their
+monotonicity. Equation~\eqref{eq:large-inverse} then gives
+\(640<p_2<665\) and \(17600<p_3<20400\).
+Here \(-0.06<j(p_2)<0\), \(-13<j(p_3)<0\), and the last
+predicted nominal input has magnitude at most
+\(13\mu a<2\). The nominal state slopes after the root
+lie in \((0,a)\). At \(P=1\), the negative of
+\eqref{eq:large-descent} exceeds \(0.01\) by bounding the
+first term with \(H(t_{\max})(1-b_{\min})^2\) and the second
+with \(t_{\min}b_{\min}^2\). The other two terminal coefficients
+are above one and \(|a+\nu b|<1\), so their backup descent holds.
+
+Over this box \(0.959<g<0.9631\). The root offset is below \(1/3\)
+in magnitude and \(|w|<0.09\). The state radius of the baseline
+is at most \(0.98\), the backup radius is below \(0.84\),
+and the root radius is below \(0.96\). The tail radius is
+bounded by \(0.76(0.96)+(47/40)(0.09)+0.08<0.92\).
+Finally \(H>5.14,\ 1-g>0.0369,\ c_g>0.71\).
+The last bound follows from substituting \(g>0.959\)
+and \(t\ge0.64\) in \(c_g\). Equation~\eqref{eq:large-gap}
+therefore gives a uniform relative gap greater than
+\(5.14(0.0369)^2/0.29>2.4\%\) at both horizons.
+
+\subsection*{Local persistence with independent cost perturbations}
+
+Keep the hard sets and offset form fixed. Vary the plant,
+the parameters of the centered finite-support law described above,
+and the positive quadratic costs near either row. The two nominal
+terminal coefficients may vary independently. At a fixed horizon the
+nominal optimizer is interior to the physical input and terminal
+constraints uniformly on \(X\). Thus its gain \(j\), computed by
+the forward Riccati recursion with the new coefficients, is continuous.
+The strict state and offset bounds at the two rows persist for nearby
+gains and offsets. In particular \(c_j<1\) and the exact bias of
+the actual nominal controller is \(p x^2\), with
+\(p=\ell(1,j)/(1-c_j)\) and \(J_\beta=p\sigma\).
+Writing
+\[
+ H_p=r+p(\nu^2+t),\qquad
+ \bar j=(s-pa\nu)/H_p,\qquad e=j-\bar j,
+\]
+gives the exact advantage
+\(H_p[(u-\bar j x)^2-e^2x^2]\). Hence at two steps
+the profile divided by \(H_p\) after minimizing the free
+tail offset is
+\[
+ (u-\bar j x)^2-e^2x^2
+ +(\bar j-b)^2(tu^2+\sigma)
+ -e^2[(a x+\nu u)^2+tu^2+\sigma].
+\]
+Its root curvature \(1+t(\bar j-b)^2-e^2(\nu^2+t)\) is
+strictly positive near each row. The minimizing root gain and
+tail offset coefficients are continuous, so the solution
+retains uniform hard feasibility. At three steps an all-shared
+word incurs third advantage at least
+\(H_p[(\bar j-b)^2\sigma-e^2]\): the conditional variance is at
+least \(\sigma\) and the state satisfies \(|X_2|\le1\).
+The bound remains positive near each row because \(e=0\) at
+the row. The last-slot baseline again attains the two-step
+profile at the feasible minimizing prefix. Thus both
+controllers remain linear in their respective neighborhoods.
+The stage limits follow from their contracting moment recursions,
+and their strict ordering follows by continuity of the
+two limit costs. The nominal backup differences at both \(p\)
+and the original terminal weights stay strictly negative.
+True average-cost optimality of the baseline holds throughout the
+calibrated box by \eqref{eq:large-poisson}.
+
+\subsection*{What controls the magnitude}
+
+Equation~\eqref{eq:large-gap} is quartic in the slope mismatch
+near \(b=1\) when the other factors stay bounded.
+Nominal backup descent at the exact bias imposes
+\(H(1-b)^2\le tb^2\), while a true successor bound
+\(|a+Fg|+D\le1-\gamma\) gives
+\(1-c_g\ge 1-(1-D-\gamma)^2\).
+In the original two-step plant of Section~\ref{app:shared}, rescale
+the physical input by \(u_{\rm new}=u_{\rm old}/(2/5)\).
+Then \(H=9/25,\ t=1/25\). Backup descent and input feasibility
+give \(3/4\le b\le5/4\) in these units. On the branch with a
+feasible relaxed optimizer this forces \(\alpha\le1/400\) and
+\(c_g\le29/100\). Its relative gap is at most
+\(36/(71\cdot401^2)\), about \(0.0003153\%\).
+The signed and positive rows instead have \(\alpha=13/320\)
+and \(11/640\). The original two- and three-step witnesses
+have relative gaps of about \(0.0001848\%\) and \(0.000000446\%\).
+
+\section{Positive actuator modes with an active input sector}
+\label{app:sector}
+
+Use the scalar model, stage-cost calibration, and hard boxes
+in \eqref{eq:large-model}. Replace the stage graph by its
+intersection with the closed input sector
+\begin{equation}
+ \min(x,bx)-\varepsilon\le u\le
+ \max(x,bx)+\varepsilon,\qquad b>1,\quad \varepsilon\ge0.
+ \label{eq:sector}
+\end{equation}
+This bounds the stabilizing gain with an absolute input tolerance.
+Both \(u=x\) and the backup \(u=bx\) satisfy the sector for every state.
+Put \(\delta=b-1\). With centered \(\eta\) on
+\(\{-\tau_-,0,\tau_+\}\) and centered \(d\) on \(\{-D,0,D\}\),
+use the independent laws from Section~\ref{app:large}.
+Write \(F_-=\nu-\tau_-\) and \(F_+=\nu+\tau_+\).
+The data below satisfy
+\[
+ F_->0,\quad a+F_-b<0<a+F_+,\quad D>F_+\varepsilon,\qquad
+ \max_{F\in\{F_-,F_+\},\,j\in\{1,b\}} |a+Fj|+D+F_+\varepsilon<1 .
+\]
+The last inequality gives robust invariance for every sector input
+by writing \(u=jx+e\) with \(j\in[1,b]\), \(|e|\le\varepsilon\).
+For \(x>0\), the branches \((F_-,-D)\) and \((F_+,D)\) then
+provide a negative and a positive successor, respectively.
+For \(x<0\), reverse the additive signs. At \(x=0\),
+the additive endpoints still give both signs.
+
+At a positive successor the sector gives \(v\le\varepsilon\)
+for the offset in \(u_1=bY+v\). At a negative successor it gives
+\(v\ge-\varepsilon\). Every common \(v\in[-\varepsilon,\varepsilon]\)
+satisfies the sector on all branches. Such a tail remains inside
+the hard boxes and reaches the terminal domain by the invariant
+sector bound. The feasible shared tail offset set is therefore
+exactly \([-\varepsilon,\varepsilon]\). Each successor also admits
+its own baseline action. Minimizing the second advantage
+\(H\,\E[(v+\delta Y)^2]\) over the common interval, the two-step
+root profile divided by \(H\) is
+\begin{equation}
+ (u-x)^2+\delta^2(tu^2+\sigma)
+      +\bigl(|\delta(a x+\nu u)|-\varepsilon\bigr)_+^2 .
+ \label{eq:sector-profile}
+\end{equation}
+The last two terms are the conditional variance and hard distance
+from the common-offset certificate.
+
+At \(\varepsilon=0\), let
+\begin{equation}
+ g=1+\frac{\delta^2(-\nu\mu-t)}{1+\delta^2(\nu^2+t)},
+ \qquad \mu=a+\nu,\qquad \lambda=1+t\delta^2 .
+ \label{eq:sector-gain}
+\end{equation}
+The relaxed root minimizer \(u=gx\) is feasible since \(1<g<b\).
+When \(\varepsilon>0\), write
+\[
+ x_0=\frac{\varepsilon}{\delta(-a-\nu/\lambda)},\qquad
+ k_\varepsilon=\frac{\delta\nu}{1+\delta^2(\nu^2+t)} .
+\]
+For \(x\ge0\), the root is \(x/\lambda\) up to \(x_0\) and
+\(gx-k_\varepsilon\varepsilon\) thereafter. Its odd extension gives
+the root at \(x<0\). Indeed the first branch solves the quadratic
+where the squared distance vanishes. Its mean is negative for
+\(x>0\) and the distance first becomes positive at \(x_0\).
+Beyond \(x_0\) the negative-mean branch has first-order solution
+\(gx-k_\varepsilon\varepsilon\). It coincides with \(x/\lambda\)
+at \(x_0\), and \(a+\nu g<0\) keeps that branch active thereafter.
+Each root profile is strongly convex.
+The inequality \(\delta(-a-\nu/\lambda)>1-1/\lambda\)
+gives \(x/\lambda\ge x-\varepsilon\) on the first branch.
+On the second branch \(g>1\) and \(k_\varepsilon<1\) give the
+same lower bound. Both roots are at most \(bx+\varepsilon\).
+The required root offset has magnitude at most
+\(\delta+\varepsilon<1/3\). This proves global optimality at
+every starting state in the domain.
+
+At horizon three, appending the baseline in the last slot gives
+zero third-stage advantage. Any all-shared word has third-stage
+advantage at least \(H\delta^2\sigma>0\) after expectation,
+because the conditional variance of the state at its third stage
+is at least \(\sigma\). The optimal two-step prefix followed
+by the baseline is feasible, so the three-step problem with
+only the last slot switchable has the same minimizing root.
+
+\subsection*{Data, nominal solution, and exact comparison}
+
+Use
+\[
+ \begin{gathered}
+  a=-12/5,\quad \nu=7/4,\quad r=15/4,\quad b=123/100,\\
+  t=13/50,\quad \tau_-=7/25,\quad \tau_+=19/20,\quad D=1/25.
+ \end{gathered}
+\]
+The positive actuator coefficients are \(147/100,7/4,27/10\).
+Take \(\varepsilon=0\). Here \(H=2829/400\), \(q=37/16\),
+\(s=1149/400\) and \(\sigma=1/1250\).
+The disturbance masses are positive, including at zero.
+Inverting the deterministic Bellman map in
+\eqref{eq:large-inverse} gives \(p_2\in(1.128,1.129)\) and
+\(p_3\in(3.475,3.476)\). The original terminal costs are \(p_N x^2\)
+at the respective horizons. The nominal physical inputs and
+terminal states satisfy the hard nominal rows by the bounds below,
+so \(\beta(x)=x\). Its exact bias and optimality follow from
+\eqref{eq:large-poisson}. Every sector action has successor
+radius at most \(0.97\). The terminal sublevel thresholds are
+\(p_N\) and \(1\). The closed hard graph, compact boxes, continuous
+parameterization, positive stage lower bound, and backup decrease
+below verify the original assumptions.
+
+The gain in \eqref{eq:sector-gain} is \(4888720/4703041\).
+For the two applied linear gains \(j=1,g\), the moment
+recursion is \(M_{i+1}=c_j M_i+\sigma\), where
+\(c_j=(a+\nu j)^2+t j^2<1\). Their expected stage costs per
+period thus converge from every \(x\in[-1,1]\).
+Equation~\eqref{eq:large-poisson} gives the exact gap
+\[
+ \frac{\sigma H(g-1)^2}{1-c_g}
+   =\frac{97534558954989}{4220334593311220000}.
+\]
+This is \(2.88883\%\) of the nominal limit \(1/1250\).
+Relaxing \eqref{eq:sector} on this same plant gives the
+variance-only root \(x/\lambda\) with gain \(500000/506877\).
+The free tail offset \((1-b)(a+\nu/\lambda)x\) and first
+offset fit the box. Evaluating the successor radii as in
+\eqref{eq:large-robust} puts both states strictly inside
+\([-1,1]\), which certifies the relaxed optimum. Its relative
+gap is \(0.44420\%\). The sector both increases the gap
+and changes the direction of the root displacement.
+
+\subsection*{Uniform lower bound with sector tolerance}
+
+Keep \(a,\nu,r,\tau_-,\tau_+\) fixed and set
+\begin{equation}
+ \begin{gathered}
+  t\in[257/1000,263/1000],\qquad b\in[49/40,154/125],\\
+  D\in[7/200,11/250],\qquad \varepsilon\in[0,1/2000].
+ \end{gathered}
+ \label{eq:sector-box}
+\end{equation}
+The masses remain positive since \(t<\tau_-\tau_+=133/500\).
+The sector successor radius is below \(0.976\) throughout the box.
+In \eqref{eq:large-inverse}, the functions \(M,C,P_*\) are
+decreasing in \(t\) here. Their endpoint values give
+\(0.110<M<0.114\), \(1.481<C<1.493\) and \(0.768<P_*<0.775\).
+It follows that \(1.10<p_2<1.155\) and \(3<p_3<4\).
+The gain \(j(P)\) increases with \(P\) since \(ar+\nu s<0\).
+It is below \(-a/\nu\) and is at least one for
+\(P\in\{P_*,p_2,p_3\}\). Thus the nominal state multipliers
+belong to \([\mu,0)\). The first nominal input has magnitude
+at most one and later nominal inputs are bounded by
+\((-a/\nu)|\mu|<1\). Multiplying the state multipliers
+checks the nominal terminal row at either horizon.
+For the exact-bias terminal weight \(P=1\), the backup descent
+margin in \eqref{eq:large-descent} exceeds \(0.004\), by bounding
+it below by \(t_{\min}b_{\min}^2-H_{\max}(b_{\max}-1)^2\).
+The original terminal weights satisfy \(p_N>1\) and
+\(|a+\nu b|<1\), so they also give strict descent.
+
+The bounds \(0.986<1/\lambda<1<1.0378<g<1.041<b\) follow by
+using the endpoint values in \eqref{eq:sector-gain}.
+Also \(a+\nu g<0\), \(0<k_\varepsilon<0.35\), and
+\(\delta(-a-\nu/\lambda)>1-1/\lambda\) on the box.
+All affine pieces of \(\pi_\varepsilon\) have slopes in
+\([1/\lambda,g]\). Evaluating \(|a+Fj|\) at the actuator
+and slope endpoints gives a uniform Lipschitz constant
+below \(0.952\) for the true candidate maps under common noise.
+The baseline satisfies the same bound. Each transition kernel
+contracts \(W_1\) on the compact state domain. Completeness and
+the fixed-point theorem give a unique stationary law and
+convergence from every state. Since the stage cost under either
+feedback is Lipschitz there, the per-period expected stage costs
+converge. Their expected time averages share those limits.
+
+At a stationary state under the softened sector,
+\(\pi_\varepsilon(x)/x\in[1/\lambda,g]\) when \(x\ne0\).
+The factor \(c_j\) is decreasing on this interval because
+\((\nu^2+t)g+a\nu<0\). The second-moment recursion inequality
+therefore gives \(\E X^2\ge\sigma/(1-c_g)\).
+The two pieces of the root satisfy
+\(\sup_x|\pi_\varepsilon(x)-gx|\le k_\varepsilon\varepsilon\),
+with equality at the joining point when it is in the domain.
+Apply the reverse triangle inequality in \(L^2\) and integrate
+\eqref{eq:large-poisson}. The resulting relative excess is at least
+\begin{equation}
+ H\left[
+ \frac{g-1}{\sqrt{1-c_g}}-
+ \frac{k_\varepsilon\varepsilon}{\sqrt{\sigma}}
+ \right]^2
+ \label{eq:sector-lower}
+\end{equation}
+when the bracket is positive. The box gives \(c_g>0.61\),
+\(\sqrt{1-c_g}<5/8\), \(\sqrt{\sigma}>0.0245\), and \(H>7.06\).
+With \(g-1>0.0378\) these bounds make the bracket positive
+and give a relative excess greater than \(2.5\%\) at
+\(\varepsilon=0\) and greater than \(2.0\%\) uniformly on
+\eqref{eq:sector-box}. The bounds apply at both horizons.
+
+\section{Coupled repair with a larger attainable improvement}
+\label{app:strong-coupled}
+
+\subsection*{Nominal baseline and robust feasible graph}
+
+Use the data of the active-row proposition in the manuscript.
+Write \(a=3/5\), \(k=3/10\), \(q=41/50\), \(D=1/3\),
+and put \(v=(v_a+v_b,v_a-v_b)\).
+The globally continuous parameterization is
+\(-k\operatorname{proj}_{X}(x)+v\), with
+\(|v_a|,|v_b|\le1/10\). Its norm is at most \(1/2\).
+On \(X\), the mixed row reduces the first offset cap to
+\(A_0=1/4000\), while the second remains \(B_0=1/10\).
+The identity
+\[
+ \ell(x,u)+\|a x+u\|^2-\|x\|^2=2\|u+kx\|^2
+\]
+gives the unique nominal action \(\beta(x)=-kx\) at every horizon.
+The corresponding plan is feasible since \(a-k=3/10\).
+It also serves as the terminal backup, with sublevel threshold
+one. The centered i.i.d.\ law has compact support containing zero,
+and \(\ell(x,u)\ge q\|x\|^2\).
+
+For feasible offsets, \(\|v\|^2\le2(A_0^2+B_0^2)<(17/120)^2\).
+The respective bounds on \((\|aI-kB\|,\|B\|)\) for
+\(I/4,I,2I\) are \((21/40,1/4),(3/10,1),(0,2)\).
+The two shear families satisfy the bounds \((27/80,9/8)\)
+by the triangle inequality. With \(\|x\|\le1\),
+each gives \(\|x^+\|<9/10\) after adding
+\(\|B\|(17/120)+D\). Thus every hard offset word is feasible.
+The \(E_{12}\) and \(E_{21}\) shears have distinct invariant
+lines. The compact sets, continuous parameterization, and
+nominal descent complete the original feasibility checks.
+
+\subsection*{Finite evaluation and response margin}
+
+The centered signs and masses give \(\E B=I\) and
+\(\E[B^\top B]=\Gamma I\), \(\Gamma=3393/2048\).
+The scalar modes contribute \(21/32\) to
+\(\E[(B-I)^\top(B-I)]\), and the shears contribute \(1/2048\)
+in each coordinate. The baseline second-moment factor is
+\(\theta=(a-k)^2+(\Gamma-1)k^2=30537/204800\). Hence
+\[
+ p_\beta=\frac{q+k^2}{1-\theta},\quad
+ h_\beta(x)=p_\beta\|x\|^2,\quad J_\beta=p_\beta D^2/2
+   =93184/1568367,\quad
+ p_m=p_\beta-(p_\beta-1)\theta^m .
+\]
+The quadratic coefficients \(p_m^\triangle\) from triangular
+evaluation also belong to \([1,p_\beta]\) by positivity of the weights.
+For \(P\) in that interval write \(H=1+\Gamma P\) and
+\(c=-k+(a-\Gamma k)P\). The interval endpoints give
+\(53/20<H<14/5\) and \(3/16<-c<1/5\).
+For a fixed-depth upper envelope, the quadratic coefficient
+recursion verifies \eqref{eq:tail-seminorms} on the unit ball
+with \(e_m=2(p_\beta-1)\theta^m\), since consecutive quadratic
+coefficients differ by \((p_\beta-1)(1-\theta)\theta^m\).
+Coupling with common disturbances gives
+\(\E\|Bv\|\le (129/128)\|v\|\), where \(129/128\) follows
+by using the listed mode bounds and masses. The action
+transport weight \((387/256)(|v_a|+|v_b|)\) therefore suffices
+in the construction of Section~\ref{app:eval}.
+The envelope penalty has coefficient
+\(q_m=(387/256)2(p_\beta-1)\theta^m<1/1000\) at \(m\ge3\).
+The triangular objective uses the quadratic potential and no penalty,
+which corresponds to \(q_m=0\) in the calculation below.
+
+Write \(y_a=(y_1+y_2)/2\), \(y_b=(y_1-y_2)/2\).
+Expanding the relative advantage gives
+\(2H(v_a^2+v_b^2)+4c(y_a v_a+y_b v_b)\) before the penalty.
+The conditional mean successor is \((3/10)y+v\).
+For a fixed feasible tail, the root objective in each coordinate
+therefore has the form
+\[
+ 2H v_i^2+4c(y_i+\kappa_i)v_i+q_m|v_i|,
+ \quad
+ \kappa_i=\sum_{j=1}^{N-1}(3/10)^{j-1}v_{j,i}.
+\]
+Coordinate \(a\) has \(|\kappa_a|\le 1/2800\).
+For \(|y_a|\ge1/100\),
+\[
+ |c(y_a+\kappa_a)|-q_m/4
+ \ge (3/16)(1/100-1/2800)-1/4000
+ > (14/5)A_0 .
+\]
+The unconstrained soft-threshold solution thus exceeds the cap
+in magnitude and clips to the hard row. This holds for every
+tail of a global minimizer. Coordinate \(b\) has
+\(|\kappa_b|\le1/7\), \(|y_b|\le1/\sqrt2<3/4\).
+Its unpenalized minimizer has magnitude less than
+\((1/5)(3/4+1/7)/(53/20)<B_0\). Soft thresholding preserves
+the box, so the feasible minimizer in this coordinate is free
+of clipping, even when the first coordinate is at its cap.
+
+The independent uniform disk gives conditional variance of \(Y_b\)
+at least \(D^2/8=1/72\) after the next physical step.
+Keep the shifted tail and first \(a\)-coordinate fixed and
+reoptimize the \(b\)-coordinate. Its unpenalized minimizer
+responds to \(Y_b\) with slope \(-c/H\). The soft threshold
+moves it by at most \(q_m/(4H)\), so the conditional
+standard deviation of the feasible response is at least
+\((|c|/\sqrt{72}-q_m/4)/H\). This follows by centering and applying
+the reverse triangle inequality in conditional \(L^2\).
+At \(m\ge3\),
+\((3/16)/\sqrt{72}-q_m/4>(3/16)/(17/2)-1/4000>1/50\).
+Since the root block grows by \(2H\) times the squared
+displacement and the incumbent is fixed before observing \(Y_b\),
+the conditional saving is at least
+\[
+ \frac{2(1/50)^2}{14/5}=\frac1{3500}.
+\]
+This gives the expected and almost-sure time-average improvement
+for the fixed-depth upper envelope by Section~\ref{app:suffix}.
+The triangular objective has no soft threshold, so the saving
+at its selected objective is at least
+\[
+ \frac{2(3/16)^2}{72(14/5)}=\frac5{14336}.
+\]
+This applies at every selected depth. Using the saving in the
+weighted finite-budget theorem gives the expected and almost-sure
+time-average improvement for triangular evaluation at each fixed horizon.
+
+\subsection*{Stage limits and binding mass}
+
+The compact offset box and continuous objective admit Borel
+minimizing selections at fixed horizon and depth. The \(2I\)
+mode gives \(2v+d\), with center norm below \(D-1/20\).
+Thus the kernel of every stationary selection dominates
+density \(27/(8\pi)\) on the disk of radius \(1/20\), with
+common mass \(27/3200\). Total-variation contraction gives
+per-period expected cost limits from every state, including
+under the baseline. The rectangle \([1/100,3/100]^2\) lies
+in this disk and in the binding region. Its area is \(1/2500\)
+and the common density exceeds one, giving stationary
+binding probability at least \(1/2500\).
+
+\subsection*{Available improvement under the hard graph}
+
+For either coupled plant, the relaxed quadratic Bellman root \(p_*\)
+solves
+\begin{equation}
+ [\Gamma(1-a^2)+a^2]p_*^2+
+ [(1-a^2)-q\Gamma]p_*-q=0 .
+ \label{eq:repair-headroom}
+\end{equation}
+Minimizing the one-step bias objective over physical inputs
+gives curvature \(1+\Gamma p_*>0\). The Bellman advantage
+relative to \(p_*D^2/2\) is therefore nonnegative, and
+telescoping the bounded bias gives this lower bound on expected
+long-run average cost. In Section~\ref{app:coupled},
+\eqref{eq:repair-headroom} scales to
+\(2305p_*^2-9796p_*-2048=0\), with positive root in
+\((4.44957429,4.44957430)\).
+Together with \(J_\beta=21/151\), this gives an improvement
+ceiling of about \(0.017006\%\) of the actual nominal cost.
+In the new model the root lies in \((1.05377051,1.05377052)\).
+The corresponding ceiling is about \(1.46741\%\).
+Both intervals follow from endpoint signs in
+\eqref{eq:repair-headroom}, which has one positive root.
+
+The feasible feedback \(v_a=0,\ v_b=x_b/16\) has exact
+advantage at most \(-x_b^2/40\) by the bounds on \(H,c\).
+Its stationary second moment in \(x_b\) is at least \(1/72\)
+by independence of \(d\). Integrating gives improvement at
+least \(1/2880\), or \(0.5844\%\) of the nominal stage limit.
+The fixed and triangular margins above are about \(0.4809\%\)
+and \(0.5870\%\) of that nominal cost.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+\end{document}

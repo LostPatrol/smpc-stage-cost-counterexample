@@ -14,6 +14,6 @@ $$
 \lim_{k\to\infty}\mathbb E[\ell(x_k,\kappa(x_k))].
 $$
 
-The original qualification is “if these limits exist”. The two controllers are defined in Eqs. (12) and (15). See [the construction](COUNTEREXAMPLE.md).
+The original qualification is “if these limits exist”. The two controllers are defined in Eqs. (12) and (15). See [the construction](manuscript/manuscript.pdf).
 
 The corresponding statement is **Conjecture 3.22** in McAllister's 2022 dissertation. The dissertation's counterexamples to 3.21 concern expected state norm. [Original dissertation, §3.7](https://sites.engineering.ucsb.edu/~jbraw/jbrweb-archives/theses/mcallister.pdf)
